@@ -1,0 +1,1 @@
+Andrea Manini, Politecnico di Milano
