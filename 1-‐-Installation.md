@@ -1,4 +1,4 @@
-**Warning:** in the following documentation, we assume TARZAN will be installed and used on a macOS-based machine.
+**Warning:** in the following wiki documentation, we assume TARZAN will be installed and used on a macOS-based machine.
 Documentation will be updated (if necessary) once testing on Linux will be completed.
 
 Installing TARZAN is as simple as running the `install_library.sh` script, which is already available in the repository.
