@@ -50,15 +50,15 @@ create automaton flower
     clocks { x1, x2, x3, x4, y; }
     actions { a; }
     locations {
-        Start <ini: T>,
-        Goal  <ini: F>;
+        q0   <ini: T>,
+        Goal <ini: F>;
     }
     transitions {
-        (Start, a, [(x4, ==, 4)], [x4], Start),
-        (Start, a, [(x3, ==, 3)], [x3], Start),
-        (Start, a, [(x2, ==, 2)], [x2], Start),
-        (Start, a, [(x1, ==, 1)], [x1], Start),
-        (Start, a, [(x1, ==, 0), (x2, ==, 0), (x3, ==, 0), (x4, ==, 0), (y, >=, 1)], [], Goal);
+        (q0, a, [(x4, ==, 4)], [x4], q0),
+        (q0, a, [(x3, ==, 3)], [x3], q0),
+        (q0, a, [(x2, ==, 2)], [x2], q0),
+        (q0, a, [(x1, ==, 1)], [x1], q0),
+        (q0, a, [(x1, ==, 0), (x2, ==, 0), (x3, ==, 0), (x4, ==, 0), (y, >=, 1)], [], Goal);
     }
 }
 ```
@@ -94,7 +94,7 @@ Remember to set the path according to your local machine.
 
 Then, we need to create a Region Transition System (RTS) object that will be used to perform forward region-based reachability analysis:
 ```cpp
-const region::RTS regionTransitionSystem(automaton);
+const TARZAN::region::RTS regionTransitionSystem(automaton);
 ```
 
 At this point, we must specify the reachability query.
@@ -117,7 +117,7 @@ intVarOrClockConstr.emplace_back("y", GE, 1);
 
 Finally, we perform the actual forward reachability analysis:
 ```cpp
-const std::vector<region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
+const std::vector<TARZAN::region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
 ```
 Here, the state space is explored in DFS mode.
 The execution of the program automatically terminates after a reachability function is called.
@@ -137,7 +137,7 @@ int main()
     const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
 
     // Building an RTS object used for reachability analysis.
-    const region::RTS regionTransitionSystem(automaton);
+    const TARZAN::region::RTS regionTransitionSystem(automaton);
 
     // Defining the target locations.
     const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
@@ -152,7 +152,7 @@ int main()
     intVarOrClockConstr.emplace_back("y", GE, 1);
 
     // Performing forward reachability analysis.
-    const std::vector<region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
+    const std::vector<TARZAN::region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
 
     return 0;
 }
