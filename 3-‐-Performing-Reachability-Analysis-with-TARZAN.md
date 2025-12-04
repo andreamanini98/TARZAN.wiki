@@ -201,7 +201,7 @@ unboundedVec.push_front(unbounded);
 ```
 Note that clocks are numbered from index 0 up to n-1.
 In the flower example, the indices are as follows: x1-0, x2-1, x3-2, x4-3, y-4.
-The cIdx() function is a TARZAN utility that allows easy indexing when dealing with clocks.
+The `cIdx()` function is a TARZAN utility that allows easy indexing when dealing with clocks.
 
 Then, we declare the bounded clocks with nonzero fractional part (none in this example):
 ```cpp
