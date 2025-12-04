@@ -17,3 +17,9 @@ parser to generate a C++ representation of the TA defined in Liana.
 Once parsing is successfully completed, the user can specify whether to perform a forward or backward reachability analysis. 
 Currently, TARZAN allows reachability queries on locations, clock values, and shared integer variables. 
 Queries are directly specified by passing the appropriate parameters to the functions of the TARZAN API.
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/Installation">
+<strong>Next</strong> ⮕
+</a>
