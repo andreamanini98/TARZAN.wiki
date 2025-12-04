@@ -124,7 +124,12 @@ The execution of the program automatically terminates after a reachability funct
 To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file **before** installing TARZAN.
 
 Once executed, the results should be:
-
+```txt
+Goal is reachable
+Number of regions: 95
+Total time       : 554 microseconds.
+```
+The number of regions should match, while timing may differ.
 
 ## References
 
