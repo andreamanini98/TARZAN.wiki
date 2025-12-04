@@ -22,17 +22,25 @@ We assume the created C++ project is based on CMake.
 We start by creating the `CMakelists.txt` file as follows:
 ```cmake
 cmake_minimum_required(VERSION 3.31)
-
 project(newTARZANProject)
-
 set(CMAKE_CXX_STANDARD 20)
 
 add_executable(newTARZANProject main.cpp)
 
-find_package(TARZAN REQUIRED)
+# If you do not have Abseil conflicts, you can remove those lines.
+set(ANACONDA_PATH "/opt/anaconda3" CACHE PATH "Path to Anaconda installation to ignore.")
+if(ANACONDA_PATH)
+    set(CMAKE_IGNORE_PATH "${ANACONDA_PATH}")
+    message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
+endif()
 
+find_package(TARZAN REQUIRED)
 target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
+Notice that we have added a workaround in the above `CMakeLists.txt` file excluding the Python Anaconda3 path when building the project.
+This was done since the latest version of the Abseil libraries, installed via Homebrew, threw building errors due to conflicting Abseil versions.
+It may be the case that you do not need those lines; in such a case, you can safely remove them
+
 Then, we create a `main.cpp` file, which we will use to perform a simple reachability analysis on the flower TA.
 Finally, we save the flower TA as `flower.txt` in the root directory of the project.
 For completeness, we now report the Liana description of the flower variant with five clocks:
