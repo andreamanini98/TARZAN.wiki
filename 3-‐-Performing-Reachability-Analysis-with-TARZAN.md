@@ -45,7 +45,7 @@ Then, we create a `main.cpp` file, which we will use to perform a simple reachab
 Finally, we save the flower TA as `flower.txt` in the root directory of the project.
 For completeness, we now report the Liana description of the flower variant with five clocks:
 ```txt
-create automaton Flower
+create automaton flower
 {
     clocks { x1, x2, x3, x4, y; }
     actions { a; }
