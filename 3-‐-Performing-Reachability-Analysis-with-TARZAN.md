@@ -120,7 +120,7 @@ Finally, we perform the actual forward reachability analysis:
 const std::vector<TARZAN::region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
 ```
 Here, the state space is explored in DFS mode.
-The execution of the program automatically terminates after a reachability function is called.
+The execution of the program automatically terminates after a forward reachability function is called.
 To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file **before** installing TARZAN.
 
 The full `main.cpp` file is reported for completeness:
