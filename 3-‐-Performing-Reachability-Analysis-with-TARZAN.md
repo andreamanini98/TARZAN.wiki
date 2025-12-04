@@ -107,7 +107,7 @@ const int goal = locToIntMap.at("Goal");
 
 Although not necessary for this example, we show how it is also possible to specify target clock constraints:
 ```cpp
-std::vector<timed_automaton::ast::clockConstraint> intVarOrClockConstr{};
+std::vector<TARZAN::timed_automaton::ast::clockConstraint> intVarOrClockConstr{};
 intVarOrClockConstr.emplace_back("x1", EQ, 0);
 intVarOrClockConstr.emplace_back("x2", EQ, 0);
 intVarOrClockConstr.emplace_back("x3", EQ, 0);
@@ -144,7 +144,7 @@ int main()
     const int goal = locToIntMap.at("Goal");
 
     // Defining target clock constraints.
-    std::vector<timed_automaton::ast::clockConstraint> intVarOrClockConstr{};
+    std::vector<TARZAN::timed_automaton::ast::clockConstraint> intVarOrClockConstr{};
     intVarOrClockConstr.emplace_back("x1", EQ, 0);
     intVarOrClockConstr.emplace_back("x2", EQ, 0);
     intVarOrClockConstr.emplace_back("x3", EQ, 0);
