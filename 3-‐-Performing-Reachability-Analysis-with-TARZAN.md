@@ -194,7 +194,7 @@ const std::vector h = { 0, 0, 0, 0, 1 };
 
 Then, specify the unbounded clocks (in this case, only y):
 ```cpp
-boost::dynamic_bitset<> unbounded(5);
+boost::dynamic_bitset<> unbounded(n);
 unbounded[cIdx(n, 4)] = true;
 std::deque<boost::dynamic_bitset<>> unboundedVec{};
 unboundedVec.push_front(unbounded);
@@ -275,7 +275,7 @@ int main()
     const std::vector h = { 0, 0, 0, 0, 1 };
 
     // Declaring the unbounded clocks.
-    boost::dynamic_bitset<> unbounded(5);
+    boost::dynamic_bitset<> unbounded(n);
     unbounded[cIdx(n, 4)] = true;
     std::deque<boost::dynamic_bitset<>> unboundedVec{};
     unboundedVec.push_front(unbounded);
