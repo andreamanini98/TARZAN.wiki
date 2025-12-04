@@ -13,7 +13,7 @@ Since several executables need to be created, building TARZAN may require some s
 Once the build has completed, you can find the executables under the `executables` directory.
 The executables `backwardReachabilityTester` and `executableFile` were used for debugging and testing purposes.
 They are left here for completeness, but their functioning depends on the `backwardReachabilityTester.cpp` and `executableFile.cpp` files, respectively.
-For `backwardReachabilityTester.cpp`, you can manually declare the tests to be generated (before building TARZAN) by calling the functions included in the headers contained in the `testing/backwardReachability` directory, while for `executableFile.cpp` by calling the functions included in the `successorsAndPredecessorsTesting.h` header.
+For `backwardReachabilityTester.cpp`, you can manually declare the tests to be generated (before building TARZAN) by calling the functions included in the headers in the `testing/backwardReachability` directory, while for `executableFile.cpp` by calling the functions included in the `successorsAndPredecessorsTesting.h` header.
 
 The executables contained in the `benchmarkExecutables` directory need specific parameters in order to correctly run.
 It is therefore suggested to use the scripts available in the `TARZAN/benchmark_scripts` directory.
