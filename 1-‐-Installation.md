@@ -1,7 +1,9 @@
 **Warning:** in the following wiki documentation, we assume TARZAN will be installed and used on a macOS-based machine.
 Documentation will be updated (if necessary) once testing on Linux is completed.
 
-**Warning:** the execution of TARZAN automatically terminates after a reachability function is called. To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file before installing TARZAN.
+**Warning:** the execution of TARZAN automatically terminates after a reachability function is called.
+This assumes that no further actions are required once the result is obtained (as it happens in other state-of-the-art tools).
+To avoid this behavior (e.g., for debugging purposes), it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file **before** installing TARZAN.
 
 Installing TARZAN is as simple as running the `install_library.sh` script, which is already available in the repository.
 
