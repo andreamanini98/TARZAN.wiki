@@ -85,3 +85,14 @@ Note that when running benchmarks with short timeouts (e.g., 1 second), results 
 
 Results can then be conveniently visualized by opening the `benchmark_results.pdf` file.
 Other .txt files contain more detailed results as originally returned by the tools.
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/Installation">
+⬅ <strong>Prev</strong>
+</a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TARZAN/wiki/Running-pre%E2%80%90built-Benchmarks">
+<strong>Next</strong> ⮕
+</a>
