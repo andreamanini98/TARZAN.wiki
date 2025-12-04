@@ -247,6 +247,7 @@ Total time       : 1177 microseconds.
 Again, the number of regions should match, while timing may differ.
 
 Notice that the execution does not automatically terminate after a backward reachability function is called (this has been done to allow an easy extension of TARZAN to, e.g., Timed Games).
+This behavior can be changed by uncommenting the `#define BACKWARD_EARLY_EXIT` preprocessor directive inside the `RTS.cpp` file **before** building TARZAN.
 
 The full modified `main.cpp` file is reported below for completeness:
 ```cpp
