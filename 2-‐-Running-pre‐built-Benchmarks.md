@@ -52,7 +52,7 @@ As an example, during our experiments this script was called as:
 ```
 Notice that setting 5 runs over a timeout of 600 seconds required more than 12 hours to complete on a MacBook Pro with an M3 chip; it is therefore suggested to keep those values low for testing purposes.
 
-Since `run_all.sh` simply orchestrate the execution of the scripts contained in the `TARZAN/benchmark_scripts` directory, it is easy to infer how to manually execute them (e.g., run only the TARZAN benchmarks), by directly reading the script.
+Since `run_all.sh` simply orchestrate the execution of the scripts contained in the `TARZAN/benchmark_scripts` directory, it is easy to infer how to manually execute them.
 
 
 ## Checking the Results
