@@ -9,7 +9,7 @@ In the following, we perform reachability analysis on the flower TA, adapted fro
 <img width="40%" alt="flower" src="https://github.com/user-attachments/assets/24423a11-574c-4914-8a54-62270ac70124"/>
 </p>
 
-The flower TA (figure above) has two locations: q0 (initial) and Goal, and it includes n+1 clocks, denoted by x1, ..., xn, y. Over q0 there are n self loops, one for each clock xi. 
+The flower TA (see figure above) has two locations: q0 (initial) and Goal, and it includes n+1 clocks, denoted by x1, ..., xn, y. Over q0 there are n self loops, one for each clock xi. 
 In each self-loop, xi is compared to the constant i (i.e., the guard is xi = i) and reset along such transition. 
 To reach Goal, all clocks xi must simultaneously be exactly zero (with no fractional part), while y must satisfy y >= 1.
 Consequently, the integer value of y when transitioning to Goal is equal to the least common multiple of 1, 2, ..., n.
