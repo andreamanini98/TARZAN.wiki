@@ -72,6 +72,58 @@ Up to this point, the tree structure of your project should be similar to this o
 ```
 
 
+## Forward Reachability Analysis
+
+We now detail step-by-step how to perform forward reachability analysis with TARZAN.
+
+First, we include the necessary headers:
+```cpp
+#include "TARZAN/headers/library.h"
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/regions/RTS.h"
+```
+
+Then, we need to parse the `flower.txt` file to have a suitable C++ representation of such TA to work with.
+We can parse it by specifying the path and the name of the file and then calling the suitable TARZAN parsing function as follows:
+```cpp
+const std::string automatonFileName = "flower.txt";
+const std::string path = "/Users/echo/Desktop/usingLibraryTest/";
+const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
+```
+Remember to set the path according to your local machine.
+
+Then, we need to create a Region Transition System (RTS) object that will be used to perform forward region-based reachability analysis:
+```cpp
+const region::RTS regionTransitionSystem(automaton);
+```
+
+At this point, we must specify the reachability query.
+For the flower TA, we start by declaring that we want to reach location Goal.
+To do so, we will use a map to retrieve the correct identifier for such location:
+```cpp
+const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
+const int goal = locToIntMap.at("Goal");
+```
+
+Although not necessary for this example, we show how it is also possible to specify target clock constraints:
+```cpp
+std::vector<timed_automaton::ast::clockConstraint> intVarOrClockConstr{};
+intVarOrClockConstr.emplace_back("x1", EQ, 0);
+intVarOrClockConstr.emplace_back("x2", EQ, 0);
+intVarOrClockConstr.emplace_back("x3", EQ, 0);
+intVarOrClockConstr.emplace_back("x4", EQ, 0);
+intVarOrClockConstr.emplace_back("y", GE, 1);
+```
+
+Finally, we perform the actual forward reachability analysis:
+```cpp
+const std::vector<region::Region> rts = regionTransitionSystem.forwardReachability(intVarOrClockConstr, goal, DFS, false);
+```
+Here, the state space is explored in DFS mode.
+The execution of the program automatically terminates after a reachability function is called.
+To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file ***before** installling TARZAN.
+
+Once executed, the results should be:
 
 
 ## References
