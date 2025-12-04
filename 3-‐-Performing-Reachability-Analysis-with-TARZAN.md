@@ -121,7 +121,7 @@ const std::vector<region::Region> rts = regionTransitionSystem.forwardReachabili
 ```
 Here, the state space is explored in DFS mode.
 The execution of the program automatically terminates after a reachability function is called.
-To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file ***before** installling TARZAN.
+To avoid this behavior, it is possible to comment the `#define EARLY_EXIT` preprocessor directive contained in the `RTS.cpp` file **before** installing TARZAN.
 
 Once executed, the results should be:
 
