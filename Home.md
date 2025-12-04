@@ -20,8 +20,6 @@ Queries are directly specified by passing the appropriate parameters to the func
 
 ---
 
-<p align="right">
 <a href="https://github.com/andreamanini98/TARZAN/wiki/1-%E2%80%90-Installation">
 <strong>Next</strong> ⮕
 </a>
-</p>
