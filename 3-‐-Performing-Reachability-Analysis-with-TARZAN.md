@@ -59,7 +59,7 @@ Up to this point, the tree structure of your project should be similar to this o
 .
 ├── cmake-build-debug
 ├── CMakeLists.txt
-├── Flower.txt
+├── flower.txt
 └── main.cpp
 ```
 
