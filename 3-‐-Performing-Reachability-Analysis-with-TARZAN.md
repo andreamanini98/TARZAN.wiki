@@ -172,6 +172,135 @@ The number of regions should match, while timing may differ.
 We now perform a backward reachability analysis starting from the target region defined in the previous section.
 The only changes we will perform are restricted to the `main.cpp` file.
 
+For convenience, we declare the total number of clocks at the top of the `main.cpp` file:
+```cpp
+constexpr int n = 5;
+```
+
+Next, we need to change the target locations.
+Since we are going backwards, we must reach an initial location (which in this case is q0):
+```cpp
+const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
+const int initialLocationIdx = locToIntMap.at("q0");
+```
+
+Next, we must specify the set of regions from which backward reachability must start.
+In the following, we replicate the target region reached in the above example.
+
+First, we define the integer values of clocks:
+```cpp
+const std::vector h = { 0, 0, 0, 0, 1 };
+```
+
+Then, specify the unbounded clocks (in this case, only y):
+```cpp
+boost::dynamic_bitset<> unbounded(5);
+unbounded[cIdx(n, 4)] = true;
+std::deque<boost::dynamic_bitset<>> unboundedVec{};
+unboundedVec.push_front(unbounded);
+```
+Note that clocks are numbered from index 0 up to n-1.
+In the flower example, the indices are as follows: x1-0, x2-1, x3-2, x4-3, y-4.
+The cIdx() function is a TARZAN utility that allows easy indexing when dealing with clocks.
+
+Then, we declare the bounded clocks with nonzero fractional part (none in this example):
+```cpp
+std::deque<boost::dynamic_bitset<>> boundedVec{};
+```
+
+We also need to specify the bounded clocks with a zero fractional part:
+```cpp
+boost::dynamic_bitset<> x0(n);
+x0[cIdx(n, 0)] = true;
+x0[cIdx(n, 1)] = true;
+x0[cIdx(n, 2)] = true;
+x0[cIdx(n, 3)] = true;
+```
+
+Finally, we declare the set of regions from which backward reachability starts:
+```cpp
+TARZAN::region::Region reg(initialLocationIdx, h, unboundedVec, x0, boundedVec, {});
+std::vector startingRegions = { reg };
+```
+
+The region from which we start is the following:
+```txt
+q: 1
+h: [  0  0  0  0  1  ]
+unbounded: [  00001  ]
+x0:        [  11110  ]
+bounded:   [  ]
+variables: []
+```
+
+Finally, we can perform backward reachability analysis:
+```cpp
+const std::vector<TARZAN::region::Region> rts = regionTransitionSystem.backwardReachability(startingRegions, DFS);
+```
+
+Once executed, the results should be:
+```txt
+An initial region is reachable
+Number of regions: 166
+Total time       : 1177 microseconds.
+```
+Again, the number of regions should match, while timing may differ.
+
+Notice that the execution does not automatically terminate after a backward reachability function is called (this has been done to allow an easy extension of TARZAN to, e.g., Timed Games).
+
+The full modified `main.cpp` file is reported below for completeness:
+```cpp
+#include "TARZAN/headers/library.h"
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/regions/RTS.h"
+
+int main()
+{
+    // Declaring the total number of clocks.
+    constexpr int n = 5;
+
+    // Parsing a TA from a textual Liana representation.
+    const std::string automatonFileName = "flower.txt";
+    const std::string path = "/Users/echo/Desktop/usingLibraryTest/";
+    const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
+
+    // Building an RTS object used for reachability analysis.
+    const TARZAN::region::RTS regionTransitionSystem(automaton);
+
+    // Defining the initial location index.
+    const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
+    const int initialLocationIdx = locToIntMap.at("q0");
+
+    // Declaring the integer values of clocks.
+    const std::vector h = { 0, 0, 0, 0, 1 };
+
+    // Declaring the unbounded clocks.
+    boost::dynamic_bitset<> unbounded(5);
+    unbounded[cIdx(n, 4)] = true;
+    std::deque<boost::dynamic_bitset<>> unboundedVec{};
+    unboundedVec.push_front(unbounded);
+
+    // Declaring bounded clocks with nonzero fractional part.
+    std::deque<boost::dynamic_bitset<>> boundedVec{};
+
+    // Declaring bounded clocks with zero fractional part.
+    boost::dynamic_bitset<> x0(n);
+    x0[cIdx(n, 0)] = true;
+    x0[cIdx(n, 1)] = true;
+    x0[cIdx(n, 2)] = true;
+    x0[cIdx(n, 3)] = true;
+
+    // Declaring the starting regions for backward analysis.
+    TARZAN::region::Region reg(initialLocationIdx, h, unboundedVec, x0, boundedVec, {});
+    std::vector startingRegions = { reg };
+    std::cout << "Starting from region:\n" << reg.toString() << std::endl;
+
+    // Performing backward reachability analysis.
+    const std::vector<TARZAN::region::Region> rts = regionTransitionSystem.backwardReachability(startingRegions, DFS);
+
+    return 0;
+}
+```
 
 ## References
 
