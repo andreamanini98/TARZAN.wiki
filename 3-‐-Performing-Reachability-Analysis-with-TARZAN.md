@@ -39,7 +39,7 @@ target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
 Notice that we have added a workaround in the above `CMakeLists.txt` file excluding the Python Anaconda3 path when building the project.
 This was done since the latest version of the Abseil libraries, installed via Homebrew, threw building errors due to conflicting Abseil versions.
-It may be the case that you do not need those lines; in such a case, you can safely remove them
+If you do not experience such conflicts, you can safely remove those lines.
 
 Then, we create a `main.cpp` file, which we will use to perform a simple reachability analysis on the flower TA.
 Finally, we save the flower TA as `flower.txt` in the root directory of the project.
