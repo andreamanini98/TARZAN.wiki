@@ -81,7 +81,7 @@ Assuming benchmarks were run using the `run_all.sh` script, the results can be r
     ├── include
     └── lib
 ```
-Note that when running benchmarks with short timeouts (e.g., 1 second), results may occasionally appear as KO or OOM due to a cold start, which can make the benchmarks run slightly longer than usual.
+Note that when running benchmarks with short timeouts (e.g., 1 second), results derived from small instances (e.g., which would typically require less than 0.001 seconds) may occasionally appear as KO or OOM due to a cold start, which can make the benchmarks run slightly longer than usual.
 
 Results can then be conveniently visualized by opening the `benchmark_results.pdf` file.
 Other .txt files contain more detailed results as originally returned by the tools.
