@@ -40,6 +40,6 @@ However, in this case CMake may not automatically detect TARZAN when using `find
 </a>
 &nbsp;
 &nbsp;
-<a href="https://github.com/andreamanini98/TARZAN/wiki/Running-pre%E2%80%90built-Benchmarks">
+<a href="https://github.com/andreamanini98/TARZAN/wiki/2-%E2%80%90-Running-pre%E2%80%90built-Benchmarks">
 <strong>Next</strong> ⮕
 </a>
