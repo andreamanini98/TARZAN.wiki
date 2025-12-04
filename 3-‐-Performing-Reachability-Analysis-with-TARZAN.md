@@ -19,7 +19,7 @@ In the following, we focus on a variant of flower with five clocks, denoted by x
 ## Integrating TARZAN in a new C++ Project
 
 We assume the created C++ project is based on CMake.
-We start by creating the `CMakelists.txt` file as follows:
+We start by creating the `CMakeLists.txt` file as follows:
 ```cmake
 cmake_minimum_required(VERSION 3.31)
 project(newTARZANProject)
