@@ -93,6 +93,6 @@ Other .txt files contain more detailed results as originally returned by the too
 </a>
 &nbsp;
 &nbsp;
-<a href="https://github.com/andreamanini98/TARZAN/wiki/Running-pre%E2%80%90built-Benchmarks">
+<a href="https://github.com/andreamanini98/TARZAN/wiki/Performing-Reachability-Aanalysis-with-TARZAN">
 <strong>Next</strong> ⮕
 </a>
