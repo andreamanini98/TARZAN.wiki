@@ -166,6 +166,13 @@ Total time       : 554 microseconds.
 ```
 The number of regions should match, while timing may differ.
 
+
+## Backward Reachability Analysis
+
+We now perform a backward reachability analysis starting from the target region defined in the previous section.
+The only changes we will perform are restricted to the `main.cpp` file.
+
+
 ## References
 
 [1] Kenneth Yrke Jørgensen, Kim G. Larsen, and Jirí Srba. Time-Darts: A Data Structure for Verification of Closed Timed Automata. In Proceedings of the Seventh Conference on Systems Software Verification (SSV 2012), Sydney, Australia, 28–30 November 2012. Edited by Franck Cassez, Ralf Huuck, Gerwin Klein, and Bastian Schlich. EPTCS, volume 102, pages 141–155, 2012. DOI: 10.4204/EPTCS.102.13.
