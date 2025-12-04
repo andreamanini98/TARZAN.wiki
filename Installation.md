@@ -32,3 +32,14 @@ If you want, you can specify a custom directory for installation by replacing th
 cmake --install . --prefix=/path/to/custom/install
 ```
 However, in this case CMake may not automatically detect TARZAN when using `find_package(TARZAN REQUIRED)` in your CMakeLists.txt file.
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki">
+⬅ <strong>Prev</strong>
+</a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TABEC/wiki/Using-TABEC">
+<strong>Next</strong> ⮕
+</a>
