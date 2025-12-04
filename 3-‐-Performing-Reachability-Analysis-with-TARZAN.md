@@ -5,8 +5,9 @@ Before proceeding, ensure TARZAN and all its required dependencies have already 
 
 In the following, we perform reachability analysis on the Flower TA, adapted from [1].
 
-![flower](flower.svg)
-
+<p align="center">
+<img width="30%" alt="flower" src="https://github.com/user-attachments/assets/24423a11-574c-4914-8a54-62270ac70124"/>
+</p>
 
 
 
