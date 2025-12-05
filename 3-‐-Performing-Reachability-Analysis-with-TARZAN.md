@@ -306,3 +306,9 @@ int main()
 ## References
 
 [1] Kenneth Yrke Jørgensen, Kim G. Larsen, and Jirí Srba. Time-Darts: A Data Structure for Verification of Closed Timed Automata. In Proceedings of the Seventh Conference on Systems Software Verification (SSV 2012), Sydney, Australia, 28–30 November 2012. Edited by Franck Cassez, Ralf Huuck, Gerwin Klein, and Bastian Schlich. EPTCS, volume 102, pages 141–155, 2012. DOI: 10.4204/EPTCS.102.13.
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/2-%E2%80%90-Running-pre%E2%80%90built-Benchmarks">
+⬅ <strong>Prev</strong>
+</a>
