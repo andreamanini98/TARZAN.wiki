@@ -220,7 +220,7 @@ const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/";
 const std::vector<TARZAN::timed_automaton::ast::timedAutomaton> automata = TARZAN::parseTimedAutomataFromFolder(path);
 ```
 
-We crete a Network RTS object that will be used to perform forward reachability:
+We crete a Network Region Transition System (RTS) object that will be used to perform forward reachability:
 ```cpp
 TARZAN::networkOfTA::RTSNetwork net(automata);
 ```
