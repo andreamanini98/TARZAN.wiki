@@ -34,7 +34,7 @@ if(ANACONDA_PATH)
     message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
 endif()
 
-# It is recommended to enable compiler optimizations.
+# It is recommended to enable compiler optimizations for better performance.
 if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
     set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
     message(STATUS "O3 Optimization enabled.")
