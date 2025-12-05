@@ -84,6 +84,29 @@ For example, the above `bounded` set would become:
 bounded:   [  110  ]
 ```
 
+## Network Regions
+
+TARZAN also supports networks of TA.
+Network regions are defined in the `NetworkRegion.h` header and implemented in the corresponding `NetworkRegion.cpp` file.
+The main attributes of network regions are the following:
+```cpp
+std::vector<region::Region> regions{};
+absl::btree_set<int> isAorC{};
+std::deque<absl::btree_map<int, boost::dynamic_bitset<>>> clockOrdering{};
+absl::btree_map<std::string, int> networkVariables{};
+std::vector<std::optional<int>> targetLocations{};
+std::vector<std::vector<timed_automaton::ast::clockConstraint>> goalClockConstraints{};
+```
+In particular:
+- `regions`: a vector of regions, where regions are defined as above.
+- `isAorC`: an additional data structure aimed to help in the computation of successor network regions.
+- `clockOrdering`: an additional data structure aimed at maintaining correct clock ordering between clocks in different regions inside the network.
+- `networkVariables`: shared integer variables (each region in the network sees the same value).
+- `targetLocations`: the target locations as specified in the reachability query.
+- `goalClockConstraints`: the target clock constraints as specified in the reachability query.
+
+Note that `targetLocations` and `goalClockConstraints` have been directly inserted inside a network region only to ease the implementation of symmetry reduction.
+Future optimizations may enhance this computation by removing them from the network region class.
 
 ---
 
