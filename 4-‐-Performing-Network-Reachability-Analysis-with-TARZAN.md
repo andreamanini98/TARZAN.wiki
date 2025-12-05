@@ -4,7 +4,7 @@ We now present a guided example that details how to perform reachability analysi
 
 In the following example, we perform forward reachability on a train-gate-controller network.
 
-As in the previous example, the `CMakeLists.txt file is defined as follows:
+As in the previous example, the `CMakeLists.txt` file is defined as follows:
 ```cmake
 cmake_minimum_required(VERSION 3.31)
 project(newTARZANProject)
