@@ -50,7 +50,7 @@ Their indices, as returned by `getClocksIndices()`, are assumed to be x-0, y-1, 
 These indices must be used as-is when dealing with the `h` vector.
 However, `boost::dynamic_bitset` requires a different convention if we want those clocks to be represented in that order in bitsets.
 For this reason, TARZAN has an auxiliary function called `cIdx()` which returns the correct index of clocks when dealing with `boost::dynamic_bitset` indexing.
-In a `boost::dynamic_bitset`, a value 1 means an element (in this case, a clock) is contained in that set, a 0 means an element is not contained in that set.
+In a `boost::dynamic_bitset`, a value 1 means an element (a clock) is contained in that bitset, a 0 means an element is not contained in that bitset.
 
 An example of region with clocks x, y, and z is reported as follows:
 ```txt
