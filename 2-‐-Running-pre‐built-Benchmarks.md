@@ -89,7 +89,7 @@ Other .txt files contain more detailed results as originally returned by the too
 ---
 
 <a href="https://github.com/andreamanini98/TARZAN/wiki/1-%E2%80%90-Installation">
-⬅ <strong>Prev</strong>
+← <strong>Prev</strong>
 </a>
 &nbsp;
 &nbsp;
