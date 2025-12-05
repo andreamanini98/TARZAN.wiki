@@ -94,5 +94,5 @@ Other .txt files contain more detailed results as originally returned by the too
 &nbsp;
 &nbsp;
 <a href="https://github.com/andreamanini98/TARZAN/wiki/3-%E2%80%90-Performing-Reachability-Analysis-with-TARZAN">
-<strong>Next</strong> ⮕
+<strong>Next</strong> →
 </a>
