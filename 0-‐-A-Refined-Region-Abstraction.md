@@ -4,7 +4,7 @@ While this new representation may induce a finer partitioning of the state space
 
 ## Representing Regions with Ordered Clock Partitions
 
-We introduce a new representation of the region abstraction that captures the order in which clocks become unbounded, i.e., their value exceeds the maximum constant appearing in a TA, which we assume to be equal for all clocks and denote by cm. 
+We introduce a new representation of the region abstraction that captures the order in which clocks become unbounded, i.e., their value exceeds the maximum constant appearing in a TA, which we assume to be equal for all clocks and denoted by cm. 
 For bounded clocks, i.e., those with value up to cm, only the ordering of their fractional parts is preserved.
 
 Let A = (Act, Q, Q0, XA, T) be a TA, q in Q, and l,r in N be two integers such that l+r <= size(XA). 
