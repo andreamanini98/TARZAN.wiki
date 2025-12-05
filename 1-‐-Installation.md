@@ -43,7 +43,7 @@ However, in this case CMake may not automatically detect TARZAN when using `find
 ---
 
 <a href="https://github.com/andreamanini98/TARZAN/wiki/0-%E2%80%90-A-Refined-Region-Abstraction">
-⬅ <strong>Prev</strong>
+← <strong>Prev</strong>
 </a>
 &nbsp;
 &nbsp;
