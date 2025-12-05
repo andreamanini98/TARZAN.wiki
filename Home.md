@@ -21,5 +21,5 @@ Queries are directly specified by passing the appropriate parameters to the func
 ---
 
 <a href="https://github.com/andreamanini98/TARZAN/wiki/0-%E2%80%90-A-Refined-Region-Abstraction">
-<strong>Next</strong> ⮕
+<strong>Next</strong> →
 </a>
