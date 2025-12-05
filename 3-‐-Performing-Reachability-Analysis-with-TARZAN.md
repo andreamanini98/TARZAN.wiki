@@ -34,6 +34,12 @@ if(ANACONDA_PATH)
     message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
 endif()
 
+# It is recommended to enable compiler optimizations.
+if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+    message(STATUS "O3 Optimization enabled.")
+endif ()
+
 find_package(TARZAN REQUIRED)
 target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
