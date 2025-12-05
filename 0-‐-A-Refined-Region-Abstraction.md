@@ -14,7 +14,7 @@ Finally, we introduce a function h : XA -> {0, ..., cm} that assigns an integer 
 A region of A can be represented as follows:
 
 <p align="center">
-R := { q, h, X_-l, X_-(l-1), ..., X_-1, X_0, X_1, ..., X_(r-1), X_r }     (1)
+R := { q, h, X_-l, X_-(l-1), ..., X_-1, X_0, X_1, ..., X_(r-1), X_r } &nbsp;&nbsp;&nbsp; (1)
 </p>
 
 In particular, the set X_0 is always present even if empty, while the other sets are omitted when empty. 
