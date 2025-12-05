@@ -281,3 +281,9 @@ int main()
     return 0;
 }
 ```
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/3-%E2%80%90-Performing-Reachability-Analysis-with-TARZAN">
+← <strong>Prev</strong>
+</a>
