@@ -1,6 +1,6 @@
 We now present a guided example that details how to perform reachability analysis with TARZAN on a network of TA. Before proceeding, ensure that TARZAN and all its required dependencies have already been installed on your local machine.
 
-## Network Forward Reachability
+## Defining a Network of TA
 
 In the following example, we perform forward reachability on a train-gate-controller network.
 
@@ -196,4 +196,88 @@ Once the .txt files have been created, the resulting project structure should lo
     ├── train02.txt
     ├── train03.txt
     └── train04.txt
+```
+
+## Forward Reachability
+
+We now detail step-by-step how to perform forward reachability analysis with TARZAN.
+
+We start by including the necessary headers:
+```cpp
+#include "TARZAN/headers/library.h"
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/regions/networkOfTA/RTSNetwork.h"
+```
+
+For convenience, we declare the size of the network (i.e., how many TA there are in the network) at the beginning of the `main.cpp` file:
+```cpp
+constexpr int networkSize = 6;
+```
+
+Next, we parse the entire network:
+```cpp
+const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/";
+const std::vector<TARZAN::timed_automaton::ast::timedAutomaton> automata = TARZAN::parseTimedAutomataFromFolder(path);
+```
+
+We crete a Network RTS object that will be used to perform forward reachability:
+```cpp
+TARZAN::networkOfTA::RTSNetwork net(automata);
+```
+
+Since the model has four trains that are exactly equivalent, we can use symmetry reduction to optimize state space exploration.
+We can enable it as follows:
+```cpp
+net.enableSymmetryReduction();
+```
+You can then try to run the same program without symmetry reduction to see how the total number of regions and timing changes between different runs.
+
+As in the single TA case, we must define the reachability query:
+```cpp
+const auto &locationsToInt = net.getLocationsToInt();
+auto goal = std::vector<std::optional<int>>(networkSize, std::nullopt);
+goal[0] = locationsToInt[0].at("controller3");
+```
+Since we are now working with a network of TA, a vector of goal locations must be specified, one for each TA (if it must be ignored, you can put `std::nullopt`).
+Since we want to reach location controller3 in the controller, we set the corresponding location in the `goal` vector.
+In this case, the controller index is 0; indeed, single TA in the network are parsed in **alphabetical order**.
+
+Finally, we perform forward reachability:
+```cpp
+const auto res = net.forwardReachability(goal, BFS);
+```
+
+The full `main.cpp` file is reported for completeness:
+
+```cpp
+#include "TARZAN/headers/library.h"
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/regions/networkOfTA/RTSNetwork.h"
+
+int main()
+{
+    // We define the size of the network.
+    constexpr int networkSize = 6;
+
+    // We parse the network from a given directory.
+    const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/";
+    const std::vector<TARZAN::timed_automaton::ast::timedAutomaton> automata = TARZAN::parseTimedAutomataFromFolder(path);
+
+    // Building an RTSNetwork object used for reachability analysis.
+    TARZAN::networkOfTA::RTSNetwork net(automata);
+
+    // Enable symmetry reduction to enhance performance (all trains are equal).
+    net.enableSymmetryReduction();
+
+    // Defining the target locations.
+    const auto &locationsToInt = net.getLocationsToInt();
+    auto goal = std::vector<std::optional<int>>(networkSize, std::nullopt);
+    // Controller is at index 0.
+    goal[0] = locationsToInt[0].at("controller3");
+
+    // Performing forward reachability analysis.
+    const auto res = net.forwardReachability(goal, BFS);
+
+    return 0;
+}
 ```
