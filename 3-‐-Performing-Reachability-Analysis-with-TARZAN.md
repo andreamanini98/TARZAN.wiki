@@ -310,5 +310,5 @@ int main()
 ---
 
 <a href="https://github.com/andreamanini98/TARZAN/wiki/2-%E2%80%90-Running-pre%E2%80%90built-Benchmarks">
-⬅ <strong>Prev</strong>
+← <strong>Prev</strong>
 </a>
