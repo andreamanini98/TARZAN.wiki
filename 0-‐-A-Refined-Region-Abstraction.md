@@ -77,8 +77,7 @@ x0:        [  000  ]
 bounded:   [  110  ]
 ```
 
-`boost::dynamic_bitset` has been handled using the `cIdx()` function.
-Without it, we would obtain the opposite order in `boost::dynamic_bitset`.
+Without using the `cIdx()` function, we would obtain the opposite order in `boost::dynamic_bitset`.
 For example, the above `bounded` set would become:
 ```txt
               zyx
