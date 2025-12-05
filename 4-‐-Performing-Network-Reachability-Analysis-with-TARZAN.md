@@ -181,8 +181,8 @@ create automaton train04 :: symm<1>
 ```
 Since trains are equal, we put them in the same symmetry group using the `symm<1>` construct (the id of the symmetry group is 1 in this case).
 
-It is suggested to group those files inside a directory to ease the parsing of the network.
-In this example, we same them inside a directory called `trainAHV93`.
+It is suggested to group the above files inside a directory to ease the parsing of the network.
+In this example, we save them inside a directory called `trainAHV93`.
 Once the .txt files have been created, the resulting project structure should look similar to the following:
 ```bash
 .
