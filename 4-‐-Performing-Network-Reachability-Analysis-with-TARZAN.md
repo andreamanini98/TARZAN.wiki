@@ -200,7 +200,7 @@ Once the .txt files have been created, the resulting project structure should lo
 
 ## Forward Reachability
 
-We now detail step-by-step how to perform forward reachability analysis with TARZAN.
+We now detail step-by-step how to perform forward reachability analysis with TARZAN in a network of TA.
 
 We start by including the necessary headers:
 ```cpp
