@@ -241,6 +241,7 @@ goal[0] = locationsToInt[0].at("controller3");
 Since we are now working with a network of TA, a vector of goal locations must be specified, one for each TA (if it must be ignored, you can put `std::nullopt`).
 Since we want to reach location controller3 in the controller, we set the corresponding location in the `goal` vector.
 In this case, the controller index is 0; indeed, single TA in the network are parsed in **alphabetical order**.
+In this example, their indices will be: `controller.txt`-0, `gate.txt`-1, `train01.txt`-2, `train02.txt`-3, `train03.txt`-4, `train04.txt`-5.
 
 Finally, we perform forward reachability:
 ```cpp
