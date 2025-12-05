@@ -28,3 +28,172 @@ endif ()
 find_package(TARZAN REQUIRED)
 target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
+
+The network consists of a gate, a controller, and four trains:
+```txt
+create automaton gate
+{
+    clocks { y; }
+
+    actions { a, lower, raise; }
+
+    integers { cnt; }
+
+    locations {
+        gate0 <ini: T                   >,
+        gate1 <ini: F, inv: [(y, <=, 1)]>,
+        gate2 <ini: F                   >,
+        gate3 <ini: F, inv: [(y, <=, 2)]>;
+    }
+
+    transitions {
+        (gate1, a, [(y, <=, 1)], [], gate2),
+        (gate2, raise?, [], [y], gate3),
+        (gate0, lower?, [], [y], gate1),
+        (gate3, a, [(y, >=, 1), (y, <=, 2)], [], gate0);
+    }
+}
+```
+```txt
+create automaton controller
+{
+    clocks { z; }
+
+    actions { approach, lower, raise, texit; }
+
+    integers { cnt; }
+
+    locations {
+        controller0 <ini: T                   >,
+        controller1 <ini: F, inv: [(z, <=, 1)]>,
+        controller2 <ini: F                   >,
+        controller3 <ini: F, inv: [(z, <=, 1)]>;
+    }
+
+    transitions {
+        (controller0, approach!, [], [z], [cnt = 1], controller1),
+        (controller1, approach!, [], [], [cnt = cnt + 1], controller1),
+        (controller1, texit!, [], [], [cnt = cnt - 1], controller1),
+        (controller2, approach!, [], [], [cnt = cnt + 1], controller2),
+        (controller2, texit!, [], cnt > 1, [], [cnt = cnt - 1], controller2),
+        (controller2, texit!, [], cnt == 1, [z], [cnt = 0], controller3),
+        (controller3, raise!, [(z, <=, 1)], [], controller0),
+        (controller3, approach!, [(z, <=, 1)], [], [cnt = cnt + 1], controller2),
+        (controller1, lower!, [(z, ==, 1)], [], controller2);
+    }
+}
+```
+```txt
+create automaton train01 :: symm<1>
+{
+    clocks { x; }
+
+    actions { a, approach, texit; }
+
+    integers { cnt; }
+
+    locations {
+        train0 <ini: T                   >,
+        train1 <ini: F, inv: [(x, <=, 5)]>,
+        train2 <ini: F, inv: [(x, <=, 5)]>,
+        train3 <ini: F, inv: [(x, <=, 5)]>;
+    }
+
+    transitions {
+        (train2, a, [], [], train3),
+        (train3, texit?, [(x, <=, 5)], [], train0),
+        (train1, a, [(x, >, 2)], [], train2),
+        (train0, approach?, [], [x], train1);
+    }
+}
+```
+```txt
+create automaton train02 :: symm<1>
+{
+    clocks { x; }
+
+    actions { a, approach, texit; }
+
+    integers { cnt; }
+
+    locations {
+        train0 <ini: T                   >,
+        train1 <ini: F, inv: [(x, <=, 5)]>,
+        train2 <ini: F, inv: [(x, <=, 5)]>,
+        train3 <ini: F, inv: [(x, <=, 5)]>;
+    }
+
+    transitions {
+        (train2, a, [], [], train3),
+        (train3, texit?, [(x, <=, 5)], [], train0),
+        (train1, a, [(x, >, 2)], [], train2),
+        (train0, approach?, [], [x], train1);
+    }
+}
+```
+```txt
+create automaton train03 :: symm<1>
+{
+    clocks { x; }
+
+    actions { a, approach, texit; }
+
+    integers { cnt; }
+
+    locations {
+        train0 <ini: T                   >,
+        train1 <ini: F, inv: [(x, <=, 5)]>,
+        train2 <ini: F, inv: [(x, <=, 5)]>,
+        train3 <ini: F, inv: [(x, <=, 5)]>;
+    }
+
+    transitions {
+        (train2, a, [], [], train3),
+        (train3, texit?, [(x, <=, 5)], [], train0),
+        (train1, a, [(x, >, 2)], [], train2),
+        (train0, approach?, [], [x], train1);
+    }
+}
+```
+```txt
+create automaton train04 :: symm<1>
+{
+    clocks { x; }
+
+    actions { a, approach, texit; }
+
+    integers { cnt; }
+
+    locations {
+        train0 <ini: T                   >,
+        train1 <ini: F, inv: [(x, <=, 5)]>,
+        train2 <ini: F, inv: [(x, <=, 5)]>,
+        train3 <ini: F, inv: [(x, <=, 5)]>;
+    }
+
+    transitions {
+        (train2, a, [], [], train3),
+        (train3, texit?, [(x, <=, 5)], [], train0),
+        (train1, a, [(x, >, 2)], [], train2),
+        (train0, approach?, [], [x], train1);
+    }
+}
+```
+Since trains are equal, we put them in the same symmetry group using the `symm<1>` construct (the id of the symmetry group is 1 in this case).
+
+It is suggested to group those files inside a directory to ease the parsing of the network.
+In this example, we same them inside a directory called `trainAHV93`.
+Once the .txt files have been created, the resulting project structure should look similar to the following:
+```bash
+.
+├── CMakeLists.txt
+├── cmake-build-debug
+├── main.cpp
+└── trainAHV93
+    ├── controller.txt
+    ├── gate.txt
+    ├── train01.txt
+    ├── train02.txt
+    ├── train03.txt
+    └── train04.txt
+```
