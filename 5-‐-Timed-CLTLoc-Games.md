@@ -36,7 +36,7 @@ In the following, we use the following notation:
 | Repeated Next | `X^n` | Property holds after n states | `X^3 p` means p is true after three states |
 | Until         | `U` |   A property holds until another yields true | `p U q` means p holds until q becomes true. Notice that q may also be true immediately; in such case, there are no requirements on p |
 
-The goal of each player is to identify a strategy to satisfy a given property.
+The goal of each player is to identify a strategy to satisfy a winning condition.
 Since these games are zero-sum, we will only focus on the controller.
 The controller winning condition can be specified using CLTLoc.
 Notice that the semantics of CLTLoc is defined with respect to moves and steps derived from moves, i.e., from a region (state) q_i, the next step corresponds to the application of exactly one move, leading to region (state) q_{i+1}.
