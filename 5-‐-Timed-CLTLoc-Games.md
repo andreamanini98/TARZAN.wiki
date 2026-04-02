@@ -59,7 +59,15 @@ The Next operator can be used, for instance, to skip undesired initial configura
 
 ## TCG Implementation in TARZAN
 
+Timed Arenas are implemented in the `RTSArena.h` and `RTSArena.cpp` files.
+In particular, the class RTSArena inherits from the class RTS and adds the following fields:
+```cpp
+absl::flat_hash_map<int, players_sym> locationsToPlayers{};
+```
+In particular:
+- `locationsToPlayers` is a map between locations and symbols determining whether such locations belong to the controller or the environment.
 
+The functions available in `RTSArena.h` allow to easily solve a given TCG. 
 ---
 
 <a href="https://github.com/andreamanini98/TARZAN/wiki/4-%E2%80%90-Performing-Network-Reachability-Analysis-with-TARZAN">
