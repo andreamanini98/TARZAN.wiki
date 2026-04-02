@@ -7,3 +7,114 @@ Furthermore, ensure OpenMP is available on your system if parallelization is act
 The following is an example of a Timed Arena modeling a Production Cell (also referred to as Cell).
 <img alt="cell" src="https://github.com/user-attachments/assets/375de2d7-155f-4317-892c-b34edab0af9b" />
 The Cell orchestrates the sequential automated processing of metal plates. At the beginning, an unprocessed plate is transported from a feed belt (feed) to a rotary table (table). A two-armed robot then manages the subsequent transit: arm P (robotp) extracts the plate from the table to load a press (press), while arm D (robotd) transfers the pressed plate to the final deposit (depot). To maintain a continuous cycle, a crane finally refills the feed belt with raw material taken from the deposit. Notably, if the robot moves too quickly or holds a plate for too long, physical instability may cause the plate to fall to the ground (fallp and falld). The Cell also features different operational modalities, which can be set by a human operator, including a fast mode, requiring that the clock x at every station of the Cell never exceeds three time units (0 ≤ x ≤ 3).
+
+## Updating the CMakeLists.txt
+
+Since TARZAN may rely on OpenMP parallelization, we provide an updated version of the `CMakeLists.txt` file:
+
+```cmake
+cmake_minimum_required(VERSION 3.31)
+project(usingLibraryTest)
+
+set(CMAKE_CXX_STANDARD 20)
+
+add_executable(usingLibraryTest main.cpp)
+
+# If you do not have Abseil conflicts, you can remove those lines.
+set(ANACONDA_PATH "/opt/anaconda3" CACHE PATH "Path to Anaconda installation to ignore.")
+if(ANACONDA_PATH)
+    set(CMAKE_IGNORE_PATH "${ANACONDA_PATH}")
+    message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
+endif()
+
+# Toggles to enable or disable optimizations.
+option(ENABLE_OPTIMIZATION "Enable O3 optimization level." ON)
+option(ENABLE_OPENMP "Enable OpenMP parallelization." ON)
+
+# If O3 is ON, then enable the corresponding compiler optimization.
+if (ENABLE_OPTIMIZATION)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+        message(STATUS "O3 Optimization enabled.")
+    endif ()
+endif ()
+
+# If OpenMP is ON, enable it using libomp.
+if (ENABLE_OPENMP)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        # Homebrew libomp paths.
+        set(LIBOMP_INCLUDE_DIR /opt/homebrew/opt/libomp/include)
+        set(LIBOMP_LIB_DIR /opt/homebrew/opt/libomp/lib)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp")
+        # Add include path.
+        include_directories(${LIBOMP_INCLUDE_DIR})
+        target_link_directories(usingLibraryTest PRIVATE ${LIBOMP_LIB_DIR})
+        message(STATUS "OpenMP enabled.")
+    endif ()
+endif ()
+
+find_package(TARZAN REQUIRED)
+target_link_libraries(usingLibraryTest PRIVATE TARZAN::TARZAN)
+```
+
+Then, the Timed Arena modeling the Cell is given as follows:
+```txt
+create arena production_cell
+{
+    clocks
+    {
+        x, y;
+    }
+
+    actions
+    {
+        toTable, takePlate_p, toPress, restore_p, takePlate_d, toDepot, restore_d, newPlate;
+    }
+
+    locations
+    {
+        feed    <player: c, <ini: T>>,
+        table   <player: c, <ini: F>>,
+        robot_p <player: c, <ini: F>>,
+        fall_p  <player: e, <ini: F>>,
+        press   <player: c, <ini: F>>,
+        robot_d <player: c, <ini: F>>,
+        fall_d  <player: e, <ini: F>>,
+        depot   <player: c, <ini: F>>;
+    }
+
+    transitions
+    {
+        (feed,    toTable,     [(x, ==, 2)],             [x], table),
+        (table,   takePlate_p, [(x, >=, 1), (x, <=, 3)], [x], robot_p),
+        (robot_p, toPress,     [(x, <, 2)],              [x], fall_p),
+        (robot_p, toPress,     [(x, >, 4)],              [x], fall_p),
+        (fall_p,  restore_p,   [(x, >, 1), (x, <, 2)],   [],  feed),
+        (robot_p, toPress,     [(x, <=, 4)],             [x], press),
+        (press,   takePlate_d, [(x, >=, 3), (x, <=, 5)], [x], robot_d),
+        (robot_d, toDepot,     [(x, <, 3)],              [x], fall_d),
+        (robot_d, toDepot,     [(x, >=, 4)],             [x], fall_d),
+        (fall_d,  restore_d,   [(x, >, 1), (x, <=, 5)],  [],  feed),
+        (robot_d, toDepot,     [(x, >=, 3), (x, <=, 6)], [x], depot),
+        (depot,   newPlate,    [],                       [x], feed);
+    }
+}
+```
+
+Finally, a winning condition is required to properly define a TCG.
+In this example, we will check a simple reachability property, where the controller must reach location depot within 11 time units.
+Its corresponding file is given as follows:
+```txt
+( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
+```
+It is easy to see that such winning condition corresponds to `F (depot && 0 < y <= 11)`.
+
+Up to this point, the tree structure of your project should look similar to this one:
+```txt
+.
+├── cmake-build-debug
+├── CMakeLists.txt
+├── production_cell.txt
+├── winning_condition.txt
+└── main.cpp
+```
