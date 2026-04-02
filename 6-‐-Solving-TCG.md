@@ -130,7 +130,7 @@ To solve the game, we first have to declare the required headers in `main.cpp`:
 #include "TARZAN/regions/RTSArena.h"
 ```
 
-Then, inside the `main()` function, we must parse the Cell:
+Then, inside the `main()` function, we must parse the Cell...
 
 ```cpp
 // Parsing the Timed Arena of the Cell.
@@ -138,7 +138,7 @@ const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_c
 const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 ```
 
-and the winning condition:
+...and the winning condition:
 
 ```cpp
 // Parsing the winning condition.
@@ -191,3 +191,18 @@ int main()
     return 0;
 }
 ```
+
+Once executed, the output should look similar to the following:
+```txt
+Total time:              16712.9 microseconds
+Total iterations:        6
+Total starting regions:  440
+Total regions in setPhi: 0
+Total stored regions:    495
+VICTORY
+Total time including region generation: 17604.1 microseconds
+```
+
+Time may vary depending on whether OpenMP is enabled and on your machine specifications.
+
+## Solving 
