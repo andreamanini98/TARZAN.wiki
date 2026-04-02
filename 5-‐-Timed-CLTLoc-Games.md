@@ -29,7 +29,7 @@ In the following, we use the following notation:
 | Eventually    | `F` |   Property will hold at some point in the future | `F p` means p will eventually be true |
 | Next          | `X` |   Property holds at the next state | `X p` means p is true in the next state |
 | Repeated Next | `X^n` | Property holds after n states | `X^3 p` means p is true after three states |
-| Until         | `U` |   A property holds until another becomes true | `p U q` means p holds until q becomes true. Notice that q may also be true immediately; in such case, there are no requirements on p. |
+| Until         | `U` |   A property holds until another yields true | `p U q` means p holds until q becomes true. Notice that q may also be true immediately; in such case, there are no requirements on p. |
 
 The goal of each player is to identify a strategy to satisfy a given property.
 Since these games are zero-sum, we will only focus on the controller.
