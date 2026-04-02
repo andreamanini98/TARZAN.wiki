@@ -76,6 +76,6 @@ The functions available in `RTSArena.h` allow to easily solve a given TCG.
 </a>
 &nbsp;
 &nbsp;
-<a href="https://github.com/andreamanini98/TARZAN/wiki/5-%E2%80%90-Timed-CLTLoc-Games">
+<a href="https://github.com/andreamanini98/TARZAN/wiki/6-%E2%80%90-Solving-TCG">
 <strong>Next</strong> →
 </a>
