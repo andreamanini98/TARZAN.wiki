@@ -258,3 +258,94 @@ int main()
     return 0;
 }
 ```
+
+## Winning Conditions Examples
+
+In the following, we list several other winning conditions that may be used with the Cell described above:
+
+#### Reachability
+
+**`reachability0.txt`**
+```
+( DIAMOND ([depot], [(y, >, 0), (y, <=, 9)]) )
+```        
+
+#### Safety
+
+**`safety0.txt`**
+```
+(BOX ([feed, table, robot_p, press, robot_d, depot], []))                                     
+```
+                                                   
+**`safety1.txt`**
+```
+(BOX ([feed, robot_p, press, robot_d, depot], []))
+```
+
+#### Until
+
+**`until0.txt`**                                 
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )                                               
+```
+                                                   
+**`until1.txt`**
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )                                               
+```
+                                                   
+**`until2.txt`**
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 1), (x, <=, 3)])   
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )              
+```
+
+**`until3.txt`**                                 
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 0), (x, <=, 3)])
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )
+```                                              
+                  
+**`until4.txt`**
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])                           
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )              
+```
+
+**`until5.txt`**
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])                           
+    UNTIL
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )              
+```
+
+**`until6.txt`**                                 
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (y, <, 15)] 
+      || 
+    [feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 0), (x, <=, 3)])
+    UNTIL                                          
+  ([depot], [(y, >=, 25), (y, <=, 30)])) )                                               
+```
+
+**`until7.txt`**                          
+```
+( NEXT 
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 0), (x, <=, 3)])
+    UNTIL
+  ([depot], [(x, ==, 0), (y, >=, 25), (y, <=, 30)])) )                                               
+```     
