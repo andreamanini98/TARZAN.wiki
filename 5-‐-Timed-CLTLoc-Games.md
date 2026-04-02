@@ -1,6 +1,6 @@
 TARZAN supports the analysis of Timed CLTLoc Games (TCG), which differ from standard Timed Games formulations (e.g., the one used in Uppaal Tiga).
 Briefely, TCG partition locations rather than actions, the controller is always in charge of choosing which action to perform, and the controller's objectives (hereafter referred to as winning conditions) are specified in CLTLoc.
-TCG may ease the modeling of controller-environment interaction patterns and phenotypes, in which the environment resolves the non-determinism after the controller has chosen an action.
+TCG may ease the modeling of controller-environment interaction patterns, and phenotypes, in which the environment resolves the non-determinism after the controller has chosen an action.
 
 ## Timed Arenas and Moves
 
