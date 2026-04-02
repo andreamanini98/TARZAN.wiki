@@ -44,7 +44,7 @@ We will use the terms states and regions interchangeably.
 
 We call a CLTLoc formula 'pure' if it doesn't contain temporal operators, but consists only in a Boolean combination of atomic propositions and clock constraints.
 
-The currently supported winning conditions are listed below (phi, psi, and each phi_i are pure):
+The currently supported winning conditions are listed below (phi, psi, and each phi_i are pure CLTLoc formulae):
 | Winning Condition | Symbol | Meaning |
 |-------------------|--------|---------|
 | Safety | `G phi` | The controller can always stay within states in which phi holds true |
