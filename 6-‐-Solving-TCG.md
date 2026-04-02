@@ -226,6 +226,7 @@ const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormula
 ```
 
 This allows TARZAN to parse a conjunction of CLTLoc formulae instead of a single CLTLoc formula.
+
 The resulting `main.cpp` file is then:
 
 ```cpp
