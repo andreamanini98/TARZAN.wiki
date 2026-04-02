@@ -35,16 +35,17 @@ The goal of each player is to identify a strategy to satisfy a given property.
 Since these games are zero-sum, we will only focus on the controller.
 The controller winning condition can be specified using CLTLoc.
 Notice that the semantics of CLTLoc is defined with respect to moves and steps derived from moves, i.e., from a region (state) q_i, the next step corresponds to the application of exactly one move, leading to region (state) q_{i+1}.
+We will use the terms states and regions interchangeably.
 
 We call a CLTLoc formula 'pure' if it doesn't contain temporal operators, but consists only in a Boolean combination of atomic propositions and clock constraints.
 
 The currently supported winning conditions are listed below (phi, psi, and each phi_i are pure):
 | Winning Condition | Symbol | Meaning |
-|----------|--------|---------|
-| Safety | `G phi` | iii |
-| Reachability | `F phi` | iii |
-| Reachability (until) | `phi U psi` | iii |
-| Next Safety | `X ( G phi )` | iii |
-| Next Reachability | `X ( F phi )` | iii |
-| Next Reachability (until) | `X ( phi U psi)` | iii |
-| Conjunction of Next | `phi_0 && X phi_1 && X^2 phi_2 && ... && X^n phi_n` | iii |
+|-------------------|--------|---------|
+| Safety | `G phi` | The controller can always stay within states in which phi holds true |
+| Reachability | `F phi` | The controller can reach a state in which phi holds true |
+| Reachability (until) | `phi U psi` | The controller can reach a state in which psi hold true and, until such state is reached, every other state must be such that phi holds true |
+| Next Safety | `X ( G phi )` | The safety winning condition must hold from the next state |
+| Next Reachability | `X ( F phi )` | The reachability winning condition must hold from the next state |
+| Next Reachability (until) | `X ( phi U psi )` | The reachability (until) winning condition must hold from the next state |
+| Conjunction of Next | `phi_0 && X phi_1 && X^2 phi_2 && ... && X^n phi_n` | The controller can reach a state in which phi_n holds true. In doing so, it must traverse states such that, in the i-th state, the formula phi_i holds true |
