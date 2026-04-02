@@ -49,3 +49,14 @@ The currently supported winning conditions are listed below (phi, psi, and each 
 | Next Reachability | `X ( F phi )` | The reachability winning condition must hold from the next state |
 | Next Reachability (until) | `X ( phi U psi )` | The reachability (until) winning condition must hold from the next state |
 | Conjunction of Next | `phi_0 && X phi_1 && X^2 phi_2 && ... && X^n phi_n` | The controller can reach a state in which phi_n holds true. In doing so, it must traverse states such that phi_i holds true in the i-th state |
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/4-%E2%80%90-Performing-Network-Reachability-Analysis-with-TARZAN">
+← <strong>Prev</strong>
+</a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TARZAN/wiki/5-%E2%80%90-Timed-CLTLoc-Games">
+<strong>Next</strong> →
+</a>
