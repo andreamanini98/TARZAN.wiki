@@ -348,4 +348,15 @@ In the following, we list several other winning conditions that may be used with
   (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 0), (x, <=, 3)])
     UNTIL
   ([depot], [(x, ==, 0), (y, >=, 25), (y, <=, 30)])) )                                               
-```     
+```
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/5-%E2%80%90-Timed-CLTLoc-Games">
+← <strong>Prev</strong>
+</a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TARZAN/wiki/6-%E2%80%90-Solving-TCG">
+<strong>Next</strong> →
+</a>
