@@ -205,4 +205,55 @@ Total time including region generation: 17604.1 microseconds
 
 Time may vary depending on whether OpenMP is enabled and on your machine specifications.
 
-## Solving 
+## Solving Conjunction of Next Formulae
+
+To solve a conjunction of next formulae, such as the following:
+
+```txt
+AND_NEXT 
+( NEXT^0 ([feed],[(y, ==, 0)]) )                                                    && 
+( NEXT^5 ([depot],[(y, >=, 10), (y, <=, 12)]) )                                     && 
+( NEXT^6 ([feed],[(y, ==, 14)])) && (NEXT^11 ([depot],[(y, >=, 29), (y, <=, 31)]) ) && 
+( NEXT^12 ([feed],[(y, ==, 32)])) && (NEXT^17 ([depot],[(y, ==, 43)]) )
+```
+
+the winning condition parsing must be slightly adapted as follows:
+
+```cpp
+// Parsing the winning condition.
+const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
+```
+
+This allows TARZAN to parse a conjunction of CLTLoc formulae instead of a single CLTLoc formula.
+The resulting `main.cpp` file is then:
+
+```cpp
+#include <iostream>
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/headers/library.h"
+#include "TARZAN/regions/RTSArena.h"
+
+int main()
+{
+    // Parsing the Timed Arena of the Cell.
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
+
+    // Parsing the winning condition.
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
+
+    // Defining a Region Transition System representing the game.
+    const region::RTSArena rts(arena, phi);
+
+    // Convenient printing for debug.
+    // std::cout << phi << std::endl;
+    // std::cout << rts.to_string() << std::endl;
+
+    // Solving the game (results will appear on terminal).
+    rts.solveTimedCLTLocGame(phi);
+
+    return 0;
+}
+```
