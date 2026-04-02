@@ -7,6 +7,11 @@ TCG may ease the modeling of controller-environment interaction patterns and phe
 A TCG is played by two players, the controller and the environment, over a Timed Arena, which is basically a Timed Automaton where the set of locations is partitioned into controller locations and environment locations.
 Recall that TARZAN currently relies on a refined region abstraction to represent the state space; thus, this partition is also reflected on regions.
 
+The following is an example of a Timed Arena:
+<img alt="timedarena" src="https://github.com/user-attachments/assets/d91619c1-df4c-474f-b181-d07ff68180e7" />
+Locations represented as circles belong to the controller; locations represented as squares belong to the environment.
+
+
 The game evolves according to the following notion of move:
 
 <p align="center">
@@ -29,7 +34,7 @@ In the following, we use the following notation:
 | Eventually    | `F` |   Property will hold at some point in the future | `F p` means p will eventually be true |
 | Next          | `X` |   Property holds at the next state | `X p` means p is true in the next state |
 | Repeated Next | `X^n` | Property holds after n states | `X^3 p` means p is true after three states |
-| Until         | `U` |   A property holds until another yields true | `p U q` means p holds until q becomes true. Notice that q may also be true immediately; in such case, there are no requirements on p. |
+| Until         | `U` |   A property holds until another yields true | `p U q` means p holds until q becomes true. Notice that q may also be true immediately; in such case, there are no requirements on p |
 
 The goal of each player is to identify a strategy to satisfy a given property.
 Since these games are zero-sum, we will only focus on the controller.
@@ -49,6 +54,11 @@ The currently supported winning conditions are listed below (phi, psi, and each 
 | Next Reachability | `X ( F phi )` | The reachability winning condition must hold from the next state |
 | Next Reachability (until) | `X ( phi U psi )` | The reachability (until) winning condition must hold from the next state |
 | Conjunction of Next | `phi_0 && X phi_1 && X^2 phi_2 && ... && X^n phi_n` | The controller can reach a state in which phi_n holds true. In doing so, it must traverse states such that phi_i holds true in the i-th state |
+
+The Next operator can be used, for instance, to skip undesired initial configurations of the game.
+
+## TCG Implementation in TARZAN
+
 
 ---
 
