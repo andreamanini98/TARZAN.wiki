@@ -288,3 +288,8 @@ int main()
 <a href="https://github.com/andreamanini98/TARZAN/wiki/3-%E2%80%90-Performing-Reachability-Analysis-with-TARZAN">
 ← <strong>Prev</strong>
 </a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TARZAN/wiki/5-%E2%80%90-Timed-CLTLoc-Games">
+<strong>Next</strong> →
+</a>
