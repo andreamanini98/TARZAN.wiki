@@ -289,7 +289,7 @@ In the following, we list several other winning conditions that may be used with
 ( NEXT 
   (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])
     UNTIL
-  ([depot], [(y, >=, 25), (y, <=, 30)])) )                                               
+  ([depot], [(y, >, 25), (y, <, 30)])) )                                               
 ```
                                                    
 **`until1.txt`**
@@ -321,13 +321,13 @@ In the following, we list several other winning conditions that may be used with
 ( NEXT 
   (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])                           
     UNTIL
-  ([depot], [(y, >=, 25), (y, <=, 30)])) )              
+  ([depot], [(y, >=, 15), (y, <=, 20)])) )              
 ```
 
 **`until5.txt`**
 ```
 ( NEXT 
-  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0)])                           
+  (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 1)])                           
     UNTIL
   ([depot], [(y, >=, 25), (y, <=, 30)])) )              
 ```
