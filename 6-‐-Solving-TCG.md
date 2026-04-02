@@ -205,9 +205,9 @@ Total time including region generation: 17604.1 microseconds
 
 Time may vary depending on whether OpenMP is enabled and on your machine specifications.
 
-## Solving Conjunction of Next Formulae
+## Solving Conjunction of Next Formulae TCG
 
-To solve a conjunction of next formulae, such as the following:
+To solve a TCG in which the winning condition is a conjunction of next formula, such as the following:
 
 ```txt
 AND_NEXT 
