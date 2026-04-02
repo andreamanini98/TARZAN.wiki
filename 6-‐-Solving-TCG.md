@@ -118,3 +118,76 @@ Up to this point, the tree structure of your project should look similar to this
 ├── winning_condition.txt
 └── main.cpp
 ```
+
+## Solving the Game
+
+To solve the game, we first have to declare the required headers in `main.cpp`:
+
+```cpp
+#include <iostream>
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/headers/library.h"
+#include "TARZAN/regions/RTSArena.h"
+```
+
+Then, inside the `main()` function, we must parse the Cell:
+
+```cpp
+// Parsing the Timed Arena of the Cell.
+const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
+```
+
+and the winning condition:
+
+```cpp
+// Parsing the winning condition.
+const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
+```
+
+To properly declare a TCG, we must define a Region Transition System as follows:
+
+```cpp
+// Defining a Region Transition System representing the game.
+const region::RTSArena rts(arena, phi);
+```
+
+Solving the game simply requires to call the following function:
+
+```cpp
+// Solving the game (results will appear on terminal).
+rts.solveTimedCLTLocGame(phi);
+```
+
+The complete `main.cpp` file is the following:
+
+```cpp
+#include <iostream>
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/headers/library.h"
+#include "TARZAN/regions/RTSArena.h"
+
+int main()
+{
+    // Parsing the Timed Arena of the Cell.
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
+
+    // Parsing the winning condition.
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
+
+    // Defining a Region Transition System representing the game.
+    const region::RTSArena rts(arena, phi);
+
+    // Convenient printing for debug.
+    // std::cout << phi << std::endl;
+    // std::cout << rts.to_string() << std::endl;
+
+    // Solving the game (results will appear on terminal).
+    rts.solveTimedCLTLocGame(phi);
+
+    return 0;
+}
+```
