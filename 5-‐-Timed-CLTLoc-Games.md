@@ -50,8 +50,6 @@ The currently supported winning conditions are listed below (phi, psi, and each 
 | Safety | `G phi` | The controller can always stay within states in which phi holds true |
 | Reachability | `F phi` | The controller can reach a state in which phi holds true |
 | Reachability (until) | `phi U psi` | The controller can reach a state in which psi holds true and, until such state is reached, every other state must be such that phi holds true |
-| Next Safety | `X ( G phi )` | The safety winning condition must hold from the next state |
-| Next Reachability | `X ( F phi )` | The reachability winning condition must hold from the next state |
 | Next Reachability (until) | `X ( phi U psi )` | The reachability (until) winning condition must hold from the next state |
 | Conjunction of Next | `phi_0 && X phi_1 && X^2 phi_2 && ... && X^n phi_n` | The controller can reach a state in which phi_n holds true. In doing so, it must traverse states such that phi_i holds true in the i-th state |
 
