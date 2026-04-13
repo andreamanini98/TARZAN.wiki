@@ -150,14 +150,14 @@ To properly declare a TCG, we must define a Region Transition System as follows:
 
 ```cpp
 // Defining a Region Transition System representing the game.
-const region::RTSArena rts(arena, phi);
+const region::RTSArena rts(arena, phi, false);
 ```
 
 Solving the game simply requires to call the following function:
 
 ```cpp
 // Solving the game (results will appear on terminal).
-rts.solveTimedCLTLocGame(phi);
+std::cout << rts.solveTimedCLTLocGame(phi);
 ```
 
 The complete `main.cpp` file is the following:
@@ -179,14 +179,14 @@ int main()
     const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
 
     // Defining a Region Transition System representing the game.
-    const region::RTSArena rts(arena, phi);
+    const region::RTSArena rts(arena, phi, false);
 
     // Convenient printing for debug.
     // std::cout << phi << std::endl;
     // std::cout << rts.to_string() << std::endl;
 
     // Solving the game (results will appear on terminal).
-    rts.solveTimedCLTLocGame(phi);
+    std::cout << rts.solveTimedCLTLocGame(phi);
 
     return 0;
 }
@@ -201,6 +201,7 @@ Total regions in setPhi: 0
 Total stored regions:    495
 VICTORY
 Total time including region generation: 17604.1 microseconds
+1
 ```
 
 Time may vary depending on whether OpenMP is enabled and on your machine specifications.
@@ -246,14 +247,14 @@ int main()
     const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
 
     // Defining a Region Transition System representing the game.
-    const region::RTSArena rts(arena, phi);
+    const region::RTSArena rts(arena, phi, false);
 
     // Convenient printing for debug.
     // std::cout << phi << std::endl;
     // std::cout << rts.to_string() << std::endl;
 
     // Solving the game (results will appear on terminal).
-    rts.solveTimedCLTLocGame(phi);
+    std::cout << rts.solveTimedCLTLocGame(phi);
 
     return 0;
 }
