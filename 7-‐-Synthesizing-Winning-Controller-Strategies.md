@@ -22,7 +22,7 @@ The Cell has already been presented in the previous page, hence we assume to sta
 
 #### Reachability
 
-We assume that the `winning_condition.txt` encodes the following reachability property:
+We assume that `winning_condition.txt` encodes the following reachability property:
 ```txt
 ( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
 ```
