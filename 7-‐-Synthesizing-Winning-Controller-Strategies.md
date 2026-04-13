@@ -1,0 +1,1 @@
+Based on the previous Production Cell example, we show how to use TARZAN to synthesize winning controller strategies for a given TCG.
