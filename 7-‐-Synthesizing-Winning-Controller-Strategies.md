@@ -17,10 +17,11 @@ In the current version, the SG for reachability winning conditions is cycle-free
 
 ## Synthesizing Strategies for the Production Cell Example
 
-#### Reachability
-
 We now show how to synthesize winning controller strategies for the Production Cell (hereafter referred to as Cell) example.
 The Cell has already been presented in the previous page, hence we assume to start from such development environment.
+
+#### Reachability
+
 We assume that the `winning_condition.txt` encodes the following reachability property:
 ```txt
 ( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
