@@ -152,6 +152,8 @@ To properly declare a TCG, we must define a Region Transition System as follows:
 // Defining a Region Transition System representing the game.
 const region::RTSArena rts(arena, phi, false);
 ```
+Note that here the third constructor parameter `false` means that winning controller strategies must not be synthesized.
+For additional information on how to synthesize winning controller strategies, refer to the next page.
 
 Solving the game simply requires to call the following function:
 
