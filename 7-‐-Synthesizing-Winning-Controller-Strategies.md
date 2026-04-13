@@ -45,7 +45,6 @@ The complete `main.cpp` file is the following:
 #include "TARZAN/headers/library.h"
 #include "TARZAN/regions/RTSArena.h"
 
-
 int main()
 {
     // Parsing the Timed Arena of the Cell.
