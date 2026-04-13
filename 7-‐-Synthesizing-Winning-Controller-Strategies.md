@@ -635,3 +635,14 @@ Then, a winning controller strategy for such TCG is the following:
 ```
 
 The region with a star inside represents the target region reached by the controller.
+
+---
+
+<a href="https://github.com/andreamanini98/TARZAN/wiki/6-%E2%80%90-Solving-TCG">
+← <strong>Prev</strong>
+</a>
+&nbsp;
+&nbsp;
+<a href="https://github.com/andreamanini98/TARZAN/wiki/7-%E2%80%90-Synthesizing-Winning-Controller-Strategies">
+<strong>Next</strong> →
+</a>
