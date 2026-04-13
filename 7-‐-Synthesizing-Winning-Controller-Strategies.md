@@ -1,10 +1,10 @@
 Based on the previous Production Cell example, we show how to use TARZAN to synthesize winning controller strategies for a given TCG.
 We therefore assume to have a working environment akin to that shown in the previous page.
 
-## Strategy Graph
+## Strategy Graphs
 
 Strategies are computed from a Strategy Graph (SG), i.e., a data structure that allows to derive all the necessary information to synthesize winning controller strategies.
-Each node of a SG is a region; edges correspond to moves (according to the move definition of TCG), i.e., each edge represents a delay and a discrete transition in the original Region Transition System.
+Each node of a SG is a region; edges correspond to moves (according to the move definition of TCG), i.e., each edge represents a delay and a discrete transition in the original Region Transition System (RTS).
 Over the edges of a SG, the clock valuation prior to the move is also reported: this allows to derive information on the chosen delays (both in the case of controller or environment regions).
 
 The SG is directly constructed when solving a given TCG.
@@ -14,3 +14,624 @@ Strategies can be synthesized for every winning condition supported by TARZAN (r
 
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
+
+
+## Synthesizing Strategies for the Production Cell Example
+
+#### Reachability
+
+We now show how to synthesize winning controller strategies for the Production Cell (hereafter referred to as Cell) example.
+The Cell has already been presented in the previous page, hence we assume to start from such development environment.
+We assume that the `winning_condition.txt` encodes the following reachability property:
+```txt
+( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
+```
+
+To synthesize a strategy, the RTS must now be declared as:
+```cpp
+// Defining a Region Transition System representing the game.
+const region::RTSArena rts(arena, phi, true);
+```
+
+We also must call a different function with respect to the `rts.solveTimedCLTLocGame()` function used before:
+```cpp
+// Synthesizing a winning controller strategy (results will appear on terminal).
+rts.synthesizeStrategy(phi);
+```
+
+The complete `main.cpp` file is the following:
+```cpp
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/headers/library.h"
+#include "TARZAN/regions/RTSArena.h"
+
+
+int main()
+{
+    // Parsing the Timed Arena of the Cell.
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
+
+    // Parsing the winning condition.
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
+
+    // Defining a Region Transition System representing the game.
+    region::RTSArena rts(arena, phi, true);
+
+    // Convenient printing for debug.
+    // std::cout << phi << std::endl;
+    // std::cout << rts.to_string() << std::endl;
+
+    // Synthesizing a winning controller strategy (results will appear on terminal).
+    rts.synthesizeStrategy(phi);
+
+    return 0;
+}
+```
+
+Once executed, one strategy will be printed on terminal as follows:
+```txt
+  ╔══════════════════════════════════════════╗
+  ║ WINNING CONTROLLER REACHABILITY STRATEGY ║
+  ╚══════════════════════════════════════════╝
+
+  ┌──────────────────────────────────────────┐
+    Step 0
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (0, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (2, frac = 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 1
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (2, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (1, frac = 0)
+          │  y := (3, frac = 0)
+          │
+          ├─ Action: takePlate_p
+          ├─ Guard: x >= 1 && x <= 3
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 2
+    ──────────
+    robot_p [c]
+    x := (0, frac = 0)
+    y := (3, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (5, frac = 0)
+          │
+          ├─ Action: toPress
+          ├─ Guard: x <= 4
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 3
+    ──────────
+    press [c]
+    x := (0, frac = 0)
+    y := (5, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (8, frac = 0)
+          │
+          ├─ Action: takePlate_d
+          ├─ Guard: x >= 3 && x <= 5
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 4
+    ──────────
+    robot_d [c]
+    x := (0, frac = 0)
+    y := (8, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (11, frac = 0)
+          │
+          ├─ Action: toDepot
+          ├─ Guard: x >= 3 && x <= 6
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 5 ★
+    ──────────
+    depot [c]
+    x := (0, frac = 0)
+    y := (11, frac = 0)
+  └──────────────────────────────────────────┘
+```
+
+The region with a star inside (the last one in the SG path above) represents the target region reached by the controller.
+
+#### Safety
+
+Strategies for safety TCG are represented in a slightly different way, since in this case a cycle in the SG is required.
+We assume now that `winning_condition.txt` encodes the following safety property:
+```txt
+( BOX ([feed, table, robot_p, press, robot_d, depot],[]) )
+```
+
+A winning controller strategy for such safety TCG is then the following:
+```txt
+  ╔══════════════════════════════════════════╗
+  ║    WINNING CONTROLLER SAFETY STRATEGY    ║
+  ╚══════════════════════════════════════════╝
+
+  ┌──────────────────────────────────────────┐
+    Step 0
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (0, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 1
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (1, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: takePlate_p
+          ├─ Guard: x >= 1 && x <= 3
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 2
+    ──────────
+    robot_p [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: toPress
+          ├─ Guard: x <= 4
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 3
+    ──────────
+    press [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: takePlate_d
+          ├─ Guard: x >= 3 && x <= 5
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 4
+    ──────────
+    robot_d [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: toDepot
+          ├─ Guard: x >= 3 && x <= 6
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 5
+    ──────────
+    depot [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (4, frac > 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: newPlate
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 6
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (0, frac > 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 7 ★
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (0, frac > 0)
+  └──────────────────────────────────────────┘
+```
+
+Notice that, in this case, the starred region represents the starting point of a cycle in the synthesized strategy, which is required for the safety property to always hold.
+
+#### Conjunction of Next
+
+When synthesizing stregies for conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae.
+Assuming that `winning_condition.txt` now encodes the following property:
+```txt
+AND_NEXT 
+( NEXT^0 ([feed],[(y, ==, 0)]) )                                                    && 
+( NEXT^5 ([depot],[(y, >=, 10), (y, <=, 12)]) )                                     && 
+( NEXT^6 ([feed],[(y, ==, 14)])) && (NEXT^11 ([depot],[(y, >=, 29), (y, <=, 31)]) ) && 
+( NEXT^12 ([feed],[(y, ==, 32)])) && (NEXT^17 ([depot],[(y, ==, 43)]) )
+```
+
+the following line in `main.cpp` must be used to parse the conjunction:
+```cpp
+const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
+```
+
+Then, a winning controller strategy for such TCG is the following:
+```txt
+  ╔══════════════════════════════════════════╗
+  ║   WINNING CONTROLLER AND_NEXT STRATEGY   ║
+  ╚══════════════════════════════════════════╝
+
+  ┌──────────────────────────────────────────┐
+    Step 0
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (0, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (2, frac = 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 1
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (2, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (4, frac = 0)
+          │
+          ├─ Action: takePlate_p
+          ├─ Guard: x >= 1 && x <= 3
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 2
+    ──────────
+    robot_p [c]
+    x := (0, frac = 0)
+    y := (4, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (6, frac = 0)
+          │
+          ├─ Action: toPress
+          ├─ Guard: x <= 4
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 3
+    ──────────
+    press [c]
+    x := (0, frac = 0)
+    y := (6, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (9, frac = 0)
+          │
+          ├─ Action: takePlate_d
+          ├─ Guard: x >= 3 && x <= 5
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 4
+    ──────────
+    robot_d [c]
+    x := (0, frac = 0)
+    y := (9, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (12, frac = 0)
+          │
+          ├─ Action: toDepot
+          ├─ Guard: x >= 3 && x <= 6
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 5
+    ──────────
+    depot [c]
+    x := (0, frac = 0)
+    y := (12, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (14, frac = 0)
+          │
+          ├─ Action: newPlate
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 6
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (14, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (16, frac = 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 7
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (16, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (19, frac = 0)
+          │
+          ├─ Action: takePlate_p
+          ├─ Guard: x >= 1 && x <= 3
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 8
+    ──────────
+    robot_p [c]
+    x := (0, frac = 0)
+    y := (19, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (4, frac = 0)
+          │  y := (23, frac = 0)
+          │
+          ├─ Action: toPress
+          ├─ Guard: x <= 4
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 9
+    ──────────
+    press [c]
+    x := (0, frac = 0)
+    y := (23, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (5, frac = 0)
+          │  y := (28, frac = 0)
+          │
+          ├─ Action: takePlate_d
+          ├─ Guard: x >= 3 && x <= 5
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 10
+    ──────────
+    robot_d [c]
+    x := (0, frac = 0)
+    y := (28, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (31, frac = 0)
+          │
+          ├─ Action: toDepot
+          ├─ Guard: x >= 3 && x <= 6
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 11
+    ──────────
+    depot [c]
+    x := (0, frac = 0)
+    y := (31, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (1, frac = 0)
+          │  y := (32, frac = 0)
+          │
+          ├─ Action: newPlate
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 12
+    ──────────
+    feed [c]
+    x := (0, frac = 0)
+    y := (32, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (34, frac = 0)
+          │
+          ├─ Action: toTable
+          ├─ Guard: x == 2
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 13
+    ──────────
+    table [c]
+    x := (0, frac = 0)
+    y := (34, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (1, frac = 0)
+          │  y := (35, frac = 0)
+          │
+          ├─ Action: takePlate_p
+          ├─ Guard: x >= 1 && x <= 3
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 14
+    ──────────
+    robot_p [c]
+    x := (0, frac = 0)
+    y := (35, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (2, frac = 0)
+          │  y := (37, frac = 0)
+          │
+          ├─ Action: toPress
+          ├─ Guard: x <= 4
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 15
+    ──────────
+    press [c]
+    x := (0, frac = 0)
+    y := (37, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (40, frac = 0)
+          │
+          ├─ Action: takePlate_d
+          ├─ Guard: x >= 3 && x <= 5
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 16
+    ──────────
+    robot_d [c]
+    x := (0, frac = 0)
+    y := (40, frac = 0)
+  └──────────────────────────────────────────┘
+          │
+          ├─ Move clock valuation:
+          │  x := (3, frac = 0)
+          │  y := (43, frac = 0)
+          │
+          ├─ Action: toDepot
+          ├─ Guard: x >= 3 && x <= 6
+          ├─ Reset: x
+          │
+          ▼
+  ┌──────────────────────────────────────────┐
+    Step 17 ★
+    ──────────
+    depot [c]
+    x := (0, frac = 0)
+    y := (43, frac = 0)
+  └──────────────────────────────────────────┘
+```
+
+The region with a star inside represents the target region reached by the controller.
