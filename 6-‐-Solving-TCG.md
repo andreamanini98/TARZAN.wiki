@@ -360,6 +360,6 @@ In the following, we list several other winning conditions that may be used with
 </a>
 &nbsp;
 &nbsp;
-<a href="https://github.com/andreamanini98/TARZAN/wiki/6-%E2%80%90-Solving-TCG">
+<a href="https://github.com/andreamanini98/TARZAN/wiki/7-%E2%80%90-Synthesizing-Winning-Controller-Strategies">
 <strong>Next</strong> →
 </a>
