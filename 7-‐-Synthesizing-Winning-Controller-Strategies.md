@@ -10,7 +10,7 @@ Over the edges of a SG, the clock valuation prior to the move is also reported: 
 The SG is directly constructed when solving a given TCG.
 Since a SG encodes all possible winning strategies, it is then traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
 
-### Warning!
-in the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
-
 Strategies can be synthesized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
+
+#### ! WARNING !
+In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
