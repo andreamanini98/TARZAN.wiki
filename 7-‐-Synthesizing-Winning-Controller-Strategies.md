@@ -14,6 +14,10 @@ Strategies can be synthesized for every winning condition supported by TARZAN (r
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
 
+#### ! WARNING !
+The printed strategies assume that specific values are given for the environment's delays and for the chosen actions (how the nondeterminism is resolved).
+Thus, calling them strategies is a little abuse of notation.
+They should be more correctly identified as paths within a given strategy (essentially a play).
 
 ## Synthesizing Strategies for the Production Cell Example
 
