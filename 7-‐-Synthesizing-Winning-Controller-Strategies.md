@@ -8,20 +8,20 @@ Each node of a SG is a region; edges correspond to moves (according to the move 
 Over the edges of a SG, the clock valuation prior to the move is also reported: this allows to derive information on the chosen delays (both in the case of controller or environment regions).
 
 The SG is directly constructed when solving a given TCG.
-Since a SG encodes all possible winning strategies, it is then traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
-Strategies can be synthesized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
+Since a SG encodes all possible winning strategies, it can then be traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
+During exploration, all possible ways in which the nondeterminism is resolved by the environment must be considered (both over actions and delays); hence, a winning controller strategy is actually a Directed Acyclic Subgraph of the original SG.
+Plays that are winning for the controller can be visualized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
 
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
 
-#### ! WARNING !
-The printed strategies assume that specific values are given for the environment's delays and for the chosen actions (how the nondeterminism is resolved).
-Thus, calling them strategies is a little abuse of notation.
-They should be more correctly identified as paths within a given strategy (essentially a play).
+## Visualising the Strategy Graph
 
-## Synthesizing Strategies for the Production Cell Example
+TODO, until completion of the DOT representation.
 
-We now show how to synthesize winning controller strategies for the Production Cell (hereafter referred to as Cell) example.
+## Visualising Winning Controller Plays for the Production Cell Example
+
+We now show how to visualise winning controller plays for the Production Cell (hereafter referred to as Cell) example.
 The Cell has already been presented in the previous page, hence we assume to start from such development environment.
 
 #### Reachability
@@ -31,7 +31,7 @@ We assume that `winning_condition.txt` encodes the following reachability proper
 ( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
 ```
 
-To synthesize a strategy, the RTS must now be declared as:
+To visualize a winning controller reachability play, the RTS must now be declared as:
 ```cpp
 // Defining a Region Transition System representing the game.
 const region::RTSArena rts(arena, phi, true);
@@ -39,8 +39,8 @@ const region::RTSArena rts(arena, phi, true);
 
 We also must call a different function with respect to the `rts.solveTimedCLTLocGame()` function used before:
 ```cpp
-// Synthesizing a winning controller strategy (results will appear on terminal).
-rts.synthesizeStrategy(phi);
+// Printing a winning controller reachability play (results will appear on terminal).
+rts.printPlay(phi);
 ```
 
 The complete `main.cpp` file is the following:
@@ -66,8 +66,8 @@ int main()
     // std::cout << phi << std::endl;
     // std::cout << rts.to_string() << std::endl;
 
-    // Synthesizing a winning controller strategy (results will appear on terminal).
-    rts.synthesizeStrategy(phi);
+    // Printing a winning controller reachability play (results will appear on terminal).
+    rts.printPlay(phi);
 
     return 0;
 }
@@ -76,7 +76,7 @@ int main()
 Once executed, one strategy will be printed on terminal as follows:
 ```txt
   ╔══════════════════════════════════════════╗
-  ║ WINNING CONTROLLER REACHABILITY STRATEGY ║
+  ║   WINNING CONTROLLER REACHABILITY PLAY   ║
   ╚══════════════════════════════════════════╝
 
   ┌──────────────────────────────────────────┐
@@ -177,16 +177,16 @@ The region with a star inside (the last one in the SG path above) represents the
 
 #### Safety
 
-Strategies for safety TCG are represented in a slightly different way, since in this case a cycle in the SG is required.
+Winning controller plays for safety TCG are represented in a slightly different way, since in this case a cycle in the SG is required.
 We assume now that `winning_condition.txt` encodes the following safety property:
 ```txt
 ( BOX ([feed, table, robot_p, press, robot_d, depot],[]) )
 ```
 
-A winning controller strategy for such safety TCG is then the following:
+A winning controller strategy for such TCG is then the following:
 ```txt
   ╔══════════════════════════════════════════╗
-  ║    WINNING CONTROLLER SAFETY STRATEGY    ║
+  ║      WINNING CONTROLLER SAFETY PLAY      ║
   ╚══════════════════════════════════════════╝
 
   ┌──────────────────────────────────────────┐
@@ -316,11 +316,11 @@ A winning controller strategy for such safety TCG is then the following:
   └──────────────────────────────────────────┘
 ```
 
-Notice that, in this case, the starred region represents the starting point of a cycle in the synthesized strategy, which is required for the safety property to always hold.
+Notice that, in this case, the starred region represents the starting point of a cycle in the play, which is required for the safety property to always hold.
 
 #### Conjunction of Next
 
-When synthesizing stregies for conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae.
+When dealing with a conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae.
 Assuming that `winning_condition.txt` now encodes the following property:
 ```txt
 AND_NEXT 
@@ -335,10 +335,10 @@ the following line in `main.cpp` must be used to parse the conjunction:
 const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
 ```
 
-Then, a winning controller strategy for such TCG is the following:
+Then, a winning controller and_next conjunction play for such TCG is the following:
 ```txt
   ╔══════════════════════════════════════════╗
-  ║   WINNING CONTROLLER AND_NEXT STRATEGY   ║
+  ║     WINNING CONTROLLER AND_NEXT PLAY     ║
   ╚══════════════════════════════════════════╝
 
   ┌──────────────────────────────────────────┐
