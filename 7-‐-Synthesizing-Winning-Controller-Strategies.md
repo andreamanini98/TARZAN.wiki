@@ -186,7 +186,7 @@ We assume now that `winning_condition.txt` encodes the following safety property
 ( BOX ([feed, table, robot_p, press, robot_d, depot],[]) )
 ```
 
-A winning controller strategy for such TCG is then the following:
+A winning controller play for such TCG is then the following:
 ```txt
   ╔══════════════════════════════════════════╗
   ║      WINNING CONTROLLER SAFETY PLAY      ║
@@ -320,6 +320,7 @@ A winning controller strategy for such TCG is then the following:
 ```
 
 Notice that, in this case, the starred region represents the starting point of a cycle in the play, which is required for the safety property to always hold.
+For simplicity and conciseness, we only show a safety play until the first cycle is encountered.
 
 #### Conjunction of Next
 
