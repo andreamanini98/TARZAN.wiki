@@ -12,6 +12,7 @@ Since a SG encodes all possible winning strategies, it can then be traversed fro
 During exploration, all possible ways in which the nondeterminism is resolved by the environment must be considered (both over actions and delays); hence, a winning controller strategy is actually: 
 - a directed acyclic subgraph of the original SG in case of reachability winning conditions.
 - a subgraph of the original SG in case of safety winning conditions.
+
 Plays that are winning for the controller can be visualized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
 
 #### ! WARNING !
