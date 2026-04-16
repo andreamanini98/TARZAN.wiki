@@ -10,8 +10,8 @@ Over the edges of a SG, the clock valuation prior to the corresponding move is a
 The SG is directly constructed when solving a given TCG.
 Since a SG encodes all possible winning strategies, it can then be traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
 During exploration, all possible ways in which the nondeterminism is resolved by the environment must be considered (both over actions and delays); hence, a winning controller strategy is actually: 
-- a Directed Acyclic Subgraph of the original SG in case of reachability winning conditions.
-- a Subgraph of the original SG in case of safety winning conditions.
+- a directed acyclic subgraph of the original SG in case of reachability winning conditions.
+- a subgraph of the original SG in case of safety winning conditions.
 Plays that are winning for the controller can be visualized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
 
 #### ! WARNING !
