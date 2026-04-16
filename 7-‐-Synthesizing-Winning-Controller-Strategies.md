@@ -320,7 +320,7 @@ A winning controller play for such TCG is then the following:
 ```
 
 Notice that, in this case, the starred region represents the starting point of a cycle in the play, which is required for the safety property to always hold.
-For simplicity and conciseness, TARZAN only shows a safety play until the first cycle is encountered.
+For simplicity, TARZAN only shows a safety play until the first cycle is encountered.
 
 #### Conjunction of Next
 
