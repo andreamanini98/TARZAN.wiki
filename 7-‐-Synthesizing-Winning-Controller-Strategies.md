@@ -76,7 +76,7 @@ int main()
 }
 ```
 
-Once executed, one strategy will be printed on terminal as follows:
+Once executed, one play will be printed on terminal as follows:
 ```txt
   ╔══════════════════════════════════════════╗
   ║   WINNING CONTROLLER REACHABILITY PLAY   ║
