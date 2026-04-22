@@ -23,6 +23,8 @@ In the current version, the SG for reachability winning conditions is cycle-free
 We illustrate how to generate a SG for the Production Cell (hereafter referred to as Cell).
 The Cell has already been presented in the previous page, hence we assume to start from such development environment.
 
+#### Reachability
+
 We assume that `winning_condition.txt` encodes the following reachability property:
 ```txt
 ( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
@@ -91,13 +93,10 @@ Once executed, the structure of your project should be similar to (assuming a .s
 └── winning_condition.txt
 ```
 
-The SG generated in this example is the following:
+The SG generated in this example is the following (click it to open it):
 <a href="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" target="_blank">
-  <img width="5684" height="184" alt="g1" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
+  <img width="100%" alt="g1" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
 </a>
-
-
-#### Reachability
 
 ## Visualising Winning Controller Plays for the Production Cell Example
 
