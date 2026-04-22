@@ -19,6 +19,8 @@ A blue state (with an incoming arrow) in a SG represents an initial region, whil
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
 
+In the following, a clock valuation is represented a follows: `x: (integer_value, fractional_part)`, where `integer_value` is the integer value of clock `x`, while `fractional_part` denotes whether `x` has a fractional part greater than zero (`frac > 0`) or it has no fractional part at all (`frac = 0`).
+
 ## Visualising the Strategy Graph
 
 We illustrate how to generate a SG for the Production Cell (hereafter referred to as Cell).
