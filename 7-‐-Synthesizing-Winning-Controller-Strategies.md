@@ -95,7 +95,43 @@ Once executed, the structure of your project should be similar to (assuming a .s
 
 The SG generated in this example is the following (click it to open it):
 <a href="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" target="_blank">
-  <img width="100%" alt="g1" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
+  <img width="100%" alt="g1reachability" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
+</a>
+
+#### Safety
+
+The SG of safety TCG contains at least one cycle among safe regions.
+We assume now that `winning_condition.txt` encodes the following safety property:
+```txt
+( BOX ([feed, table, robot_p, press, robot_d, depot],[]) )
+```
+
+The SG generated in this example is the following (click it to open it):
+<a href="https://github.com/user-attachments/assets/becf5991-58c4-4eae-9774-de9e817a5c12" target="_blank">
+  <img width="100%" alt="g1safety" src="https://github.com/user-attachments/assets/becf5991-58c4-4eae-9774-de9e817a5c12" />
+</a>
+
+#### Conjunction of Next
+
+When dealing with a conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae. Assuming that winning_condition.txt now encodes the following property:
+
+```txt
+AND_NEXT 
+( NEXT^0 ([feed],[(y, ==, 0)]) )                                                    && 
+( NEXT^5 ([depot],[(y, >=, 10), (y, <=, 12)]) )                                     && 
+( NEXT^6 ([feed],[(y, ==, 14)])) && (NEXT^11 ([depot],[(y, >=, 29), (y, <=, 31)]) ) && 
+( NEXT^12 ([feed],[(y, ==, 32)])) && (NEXT^17 ([depot],[(y, ==, 43)]) )
+```
+
+the following line in main.cpp must be used to parse the conjunction:
+
+```cpp
+const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
+```
+
+The SG generated in this example is the following (click it to open it):
+<a href="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" target="_blank">
+  <img width="100%" alt="g1andnext" src="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" />
 </a>
 
 ## Visualising Winning Controller Plays for the Production Cell Example
