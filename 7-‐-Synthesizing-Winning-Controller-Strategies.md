@@ -79,7 +79,7 @@ int main()
 }
 ```
 
-Once executed, the directory structure of your project should look as follows (assuming a .svg has been generated from the .dot file):
+Once executed, the structure of your project should be similar to (assuming a .svg has been generated from the .dot file):
 ```bash
 .
 ├── CMakeLists.txt
