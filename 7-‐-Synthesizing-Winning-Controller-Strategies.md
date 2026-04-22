@@ -114,7 +114,7 @@ The SG generated in this example is the following (click it to open it):
 
 #### Conjunction of Next
 
-When dealing with a conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae. Assuming that winning_condition.txt now encodes the following property:
+When dealing with a conjunction of CLTLoc formulae, the `main.cpp` file must account for these conjunctions instead of general CLTLoc formulae. Assuming that `winning_condition.txt` now encodes the following property:
 
 ```txt
 AND_NEXT 
