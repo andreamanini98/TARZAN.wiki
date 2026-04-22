@@ -43,7 +43,7 @@ The corresponding generator function must then be called as:
 rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi);
 ```
 
-Notice that the above path (representing the location in which to store the result) must end with the name of the desired .dot file.
+Notice that the above path (representing the path in which to store the result) must end with the name of the desired .dot file.
 Then, the .dot file can be converted into a human readable format, for example using the following command:
 ```bash
 dot -Tsvg g1.dot -o g1.svg
