@@ -123,7 +123,7 @@ AND_NEXT
 ( NEXT^12 ([feed],[(y, ==, 32)])) && (NEXT^17 ([depot],[(y, ==, 43)]) )
 ```
 
-the following line in main.cpp must be used to parse the conjunction:
+The following line in `main.cpp` must be used to parse the conjunction:
 
 ```cpp
 const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
@@ -133,6 +133,10 @@ The SG generated in this example is the following (click it to open it):
 <a href="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" target="_blank">
   <img width="100%" alt="g1andnext" src="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" />
 </a>
+
+Notice that, in this case, each location name also has an integer suffix, which represents the number of moves performed so far during the game.
+This has been done to 'unroll' possible cycles induced by specific conjunction of next winning conditions.
+Hence, the SG is acyclic also for such winning conditions.
 
 ## Visualising Winning Controller Plays for the Production Cell Example
 
@@ -445,7 +449,7 @@ AND_NEXT
 ( NEXT^12 ([feed],[(y, ==, 32)])) && (NEXT^17 ([depot],[(y, ==, 43)]) )
 ```
 
-the following line in `main.cpp` must be used to parse the conjunction:
+The following line in `main.cpp` must be used to parse the conjunction:
 ```cpp
 const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
 ```
