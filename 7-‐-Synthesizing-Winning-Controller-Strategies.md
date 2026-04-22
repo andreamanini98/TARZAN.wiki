@@ -136,7 +136,7 @@ The SG generated in this example is the following (click it to open it):
 </a>
 
 Notice that, in this case, each location name also has an integer suffix, which represents the number of moves performed so far during the game.
-This has been done to 'unroll' possible cycles induced by specific conjunction of next winning conditions.
+This has been done to "unroll" possible cycles induced by specific 'conjunction of next' winning conditions (this does not happen in this example).
 Hence, the SG is acyclic also for such winning conditions.
 
 ## Visualising Winning Controller Plays for the Production Cell Example
