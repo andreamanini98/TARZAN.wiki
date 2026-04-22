@@ -13,19 +13,92 @@ During exploration, all possible ways in which the nondeterminism is resolved by
 - a directed acyclic subgraph of the original SG in case of reachability winning conditions.
 - a subgraph of the original SG in case of safety winning conditions.
 
-Plays that are winning for the controller can be visualized for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
+SG and plays that are winning for the controller can be visualised for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
 
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
 
 ## Visualising the Strategy Graph
 
-TODO, until completion of the DOT representation.
+We illustrate how to generate a SG for the Production Cell (hereafter referred to as Cell).
+The Cell has already been presented in the previous page, hence we assume to start from such development environment.
+
+We assume that `winning_condition.txt` encodes the following reachability property:
+```txt
+( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
+```
+
+To generate and save a SG to a .dot file, the RTS must now be declared as:
+```cpp
+// Defining a Region Transition System representing the game.
+const region::RTSArena rts(arena, phi, true);
+```
+
+The corresponding generator function must then be called as:
+```cpp
+// Generating a Strategy Graph.
+rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi);
+```
+
+Notice that the above path (representing the location in which to store the result) must end with the name of the desired .dot file.
+Then, the .dot file can be converted into a human readable format, for example using the following command:
+```bash
+dot -Tsvg g1.dot -o g1.svg
+```
+
+The above command will generate a .svg representation of the SG.
+
+The complete `main.cpp` file is the following:
+```cpp
+#include <iostream>
+#include "TARZAN/parser/ast.h"
+#include "TARZAN/headers/library.h"
+#include "TARZAN/regions/RTSArena.h"
+
+int main()
+{
+    // Parsing the Timed Arena of the Cell.
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
+
+    // Parsing the winning condition.
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
+
+    // Defining a Region Transition System representing the game.
+    region::RTSArena rts(arena, phi, true);
+
+    // Convenient printing for debug.
+    // std::cout << phi << std::endl;
+    // std::cout << rts.to_string() << std::endl;
+
+    // Generating a Strategy Graph.
+    rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi);
+
+    return 0;
+}
+```
+
+Once executed, the directory structure of your project should look as follows (assuming a .svg has been generated from the .dot file):
+```bash
+.
+├── CMakeLists.txt
+├── cmake-build-debug
+├── g1.dot
+├── g1.svg
+├── main.cpp
+├── production_cell.txt
+└── winning_condition.txt
+```
+
+The SG generated in this example is the following:
+
+
+#### Reachability
 
 ## Visualising Winning Controller Plays for the Production Cell Example
 
-We now show how to visualise winning controller plays for the Production Cell (hereafter referred to as Cell) example.
-The Cell has already been presented in the previous page, hence we assume to start from such development environment.
+We now show how to visualise winning controller plays for the Cell.
 
 #### Reachability
 
