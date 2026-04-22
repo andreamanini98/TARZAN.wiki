@@ -92,6 +92,9 @@ Once executed, the structure of your project should be similar to (assuming a .s
 ```
 
 The SG generated in this example is the following:
+<a href="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" target="_blank">
+  <img width="5684" height="184" alt="g1" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
+</a>
 
 
 #### Reachability
