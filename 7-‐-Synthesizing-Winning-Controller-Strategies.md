@@ -14,6 +14,7 @@ During exploration, all possible ways in which the nondeterminism is resolved by
 - a subgraph of the original SG in case of safety winning conditions.
 
 SG and plays that are winning for the controller can be visualised for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
+A blue state in a SG represents an initial region, while green states (when present) represent the goal regions the controller must reach to win a game (such target locations do not appear in safety TCG).
 
 #### ! WARNING !
 In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
