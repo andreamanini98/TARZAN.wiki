@@ -67,15 +67,15 @@ To run the benchmarks, you can use the scripts contained in the following direct
 │   │   ├── srLatch.cpp
 │   │   └── trainAHV93.cpp
 │   ├── benchmark_scripts
-│   │   ├── benchmark_tarzan.sh
-│   │   ├── benchmark_tchecker.sh
-│   │   ├── benchmark_uppaal.sh
+│   │   ├── benchmark_tarzan.sh                # forward reachability, TARZAN only
+│   │   ├── benchmark_tchecker.sh              # forward reachability, TChecker only
+│   │   ├── benchmark_uppaal.sh                # forward reachability, Uppaal only
 │   │   ├── compact_tables.py
 │   │   ├── generate_benchmark_summary.sh
 │   │   ├── generate_latex_tables.py
 │   │   ├── generate_latex_tables_2tools.py
 │   │   ├── helpers
-│   │   └── run_all.sh
+│   │   └── run_all.sh                         # forward reachability, all tools
 │   ├── benchmarksFlat
 │   │   ├── fischerFlat
 │   │   ├── trainAHV93Flat
@@ -122,13 +122,13 @@ To run the benchmarks, you can use the scripts contained in the following direct
 │   │   ├── generic_backward_tests.cpp
 │   │   └── trainAHV93_backward.cpp
 │   └── backwards_scripts
-│       └── run_backwards_tests.sh
+│       └── run_backwards_tests.sh             # backward reachability
 └─── benchmarks_games
     ├── games_executables
     │   ├── med_app
     │   └── production_cell
     ├── games_scripts
-    │   └── run_games_tests.sh
+    │   └── run_games_tests.sh                 # benchmarks for TCGs
     └── models
         ├── med_app
         └── production_cell
@@ -174,11 +174,11 @@ Assuming forward reachability benchmarks were run using the `run_all.sh` script,
 │   ├── and_or_original
 │   ...
 │   └── trainAHV93
+├── games_tarzan_results
 ├── latex_results
 │   ├── benchmark_results.pdf
 │   ├── benchmark_results.tex
 │   └── benchmark_tables.tex
-├── games_tarzan_results
 ├── strategy_graphs
 └── TARZAN
     ├── include
@@ -189,7 +189,7 @@ Note that when running benchmarks with short timeouts (e.g., 1 second), results 
 Results can then be conveniently visualized by opening the `benchmark_results.pdf` file.
 Other .txt files contain more detailed results as originally returned by the tools.
 
-The same applies when running backwards benchmarks or benchmarks for solving and synthesizing winning controller strategies for TCGs.
+The same applies when running backwards benchmarks or benchmarks for solving and synthesizing winning controller strategies for TCGs (though in this case results will not be displayed in `benchmark_results.pdf` but require manual inspection).
 
 ---
 
