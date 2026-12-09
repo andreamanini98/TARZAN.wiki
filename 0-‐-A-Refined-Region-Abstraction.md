@@ -23,7 +23,7 @@ The sets $X_{-\boldsymbol{\ell}}, \dots, X_{-1}$ represent unbounded clocks, cap
 Conversely, the sets $X_1, \dots, X_{\mathfrak{r}}$ represent bounded clocks, capturing the ordering of their fractional parts (e.g., the fractional parts of all clocks in $X_1$ are equal and less than the fractional parts of all clocks in $X_2$). 
 $X_0$ contains bounded clocks that have no fractional part (we also say these clocks are in the unit). 
 The integers $\boldsymbol{\ell}$ and $\mathfrak{r}$ denote the number of sets containing unbounded and bounded clocks, respectively ($\mathfrak{r}$ does not consider bounded clocks in $X_0$). 
-Their values are automatically updated whenever a set is inserted into or removed from $\mathcal{R}$.
+Their values are automatically updated when a set is inserted into or removed from $\mathcal{R}$.
 
 ## Region Implementation in TARZAN
 
