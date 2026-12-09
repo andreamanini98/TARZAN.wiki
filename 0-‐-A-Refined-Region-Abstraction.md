@@ -12,7 +12,7 @@ Let $\mathcal{A} = (\mathit{Act}, Q, Q_0, X_{\mathcal{A}}, T, \mathit{Inv})$ be 
 We denote by $X_i \subseteq  X_{\mathcal{A}}$ a subset of clocks of $\mathcal{A}$, for $-\boldsymbol{\ell} \le i \le \mathfrak{r}$. 
 We require that these subsets induce a partition of $X_{\mathcal{A}}$, i.e., $X_{\mathcal{A}} = \bigcup_{i}X_i$ and, for all indices $-\boldsymbol{\ell} \le i,j \le \mathfrak{r}$ such that $i \neq j$, it holds that $X_i \cap X_j = \varnothing$. 
 Finally, we introduce a function $h :  X_{\mathcal{A}} \rightarrow \{0, \dots, c_m\}$ that assigns an integer value to each clock in $X_{\mathcal{A}}$. 
-A region of $\mathcal{A}$ can be represented as follows (using a so-called region structure):
+A region of $\mathcal{A}$ can be represented as follows (as a region structure):
 
 $$
 \mathcal{R} := \langle q, h, X_{-\boldsymbol{\ell}}, X_{-(\boldsymbol{\ell}-1)}, \dots, X_{-1}, X_0, X_1, \dots, X_{(\mathfrak{r}-1)}, X_{\mathfrak{r}} \rangle.
@@ -38,22 +38,22 @@ std::deque<boost::dynamic_bitset<>> bounded{};
 absl::btree_map<std::string, int> variables{};
 ```
 In particular:
-- `q` is the region location.
-- `h` is a vector containing the integer value for each clock.
-- `unbounded` corresponds to sets X_-l, X_-(l-1), ..., X_-1 of Equation (1).
-- `x0` corresponds to the set X_0 of Equation (1).
-- `bounded` corresponds to sets X_1, ..., X_(r-1), X_r of Equation (1).
+- `q` is the region location;
+- `h` is a vector containing the integer value for each clock;
+- `unbounded` corresponds to sets $X_{-\boldsymbol{\ell}}, X_{-(\boldsymbol{\ell}-1)}, \dots, X_{-1}$;
+- `x0` corresponds to the set $X_0$;
+- `bounded` corresponds to sets $X_1, \dots, X_{(\mathfrak{r}-1)}, X_{\mathfrak{r}}$;
 - `variables` contains integer variables.
 
 **Warning:** be careful when dealing with clock indices.
-Suppose we have three clocks, denoted by x, y, and z; it is possible to get the index of clocks from a TA by using the `getClocksIndices()` function from the `ast.h` header.
-Their indices, as returned by `getClocksIndices()`, are assumed to be x-0, y-1, and z-2.
+Suppose we have three clocks, denoted by $x$, $y$, and $z$; it is possible to get the index of clocks from a TA by using the `getClocksIndices()` function from the `ast.h` header.
+Their indices, as returned by `getClocksIndices()`, are assumed to be $x-0$, $y-1$, and $z-2$.
 These indices must be used as-is when dealing with the `h` vector.
 However, `boost::dynamic_bitset` requires a different convention if we want those clocks to be represented in that order in bitsets.
 For this reason, TARZAN has an auxiliary function called `cIdx()` which returns the correct index of clocks when dealing with `boost::dynamic_bitset` indexing.
 In a `boost::dynamic_bitset`, a value 1 means an element (a clock) is contained in that bitset, a 0 means an element is not contained in that bitset.
 
-An example of region with clocks x, y, and z is reported as follows:
+An example of region with clocks $x$, $y$, and $z$ is reported as follows:
 ```txt
 q: 5
 h: [  3  4  1  ]
