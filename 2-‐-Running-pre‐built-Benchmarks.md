@@ -1,6 +1,6 @@
 ## Building TARZAN
 
-To run pre-built benchmarks comparing the performance of TARZAN against Uppaal and TChecker, you must first build (not install) TARZAN.
+To run pre-built benchmarks comparing the performance of TARZAN against Uppaal and TChecker, performing backward reachability, and solve or synthesize winning controller strategies for pre-built TCGs, you must first build (thus, not install) TARZAN.
 To do this, simply clone the repository and execute the following commands:
 ```bash
 mkdir build
@@ -8,11 +8,20 @@ cd build
 cmake ..
 make
 ```
-Since several executables need to be created, building TARZAN may require some seconds.
+Since several executables need to be created, building TARZAN may require some seconds (or even minutes).
 
-Once the build has completed, you can find the executables under the `executables` directory.
-The executables `backwardReachabilityTester` and `executableFile` were used for debugging and testing purposes.
-They are left here for completeness, but their functioning depends on the `backwardReachabilityTester.cpp` and `executableFile.cpp` files, respectively.
+Once the build has completed, you can find the executables under the `executables` directory, whose tree structure is represented as follows:
+```bash
+.
+└── executables
+    ├── backwards_executables
+    ├── benchmark_executables
+    ├── executableFile
+    └── games_executables
+```
+
+The executables `backwardReachabilityTester` and `executableFile` (if still present) were used for debugging and testing purposes.
+They may still be left here for completeness, but their functioning depends on the `backwardReachabilityTester.cpp` and `executableFile.cpp` files, respectively.
 For `backwardReachabilityTester.cpp`, you can manually declare the tests to be generated (before building TARZAN) by calling the functions included in the headers in the `testing/backwardReachability` directory, while for `executableFile.cpp` by calling the functions included in the `successorsAndPredecessorsTesting.h` header.
 
 The executables contained in the `benchmarkExecutables` directory need specific parameters in order to correctly run.
@@ -21,21 +30,110 @@ It is therefore suggested to use the scripts available in the `TARZAN/benchmark_
 
 ## Running Benchmarks
 
-To run the benchmarks, you can use the scripts contained in the `TARZAN/benchmark_scripts` directory, whose tree structure is represented as follows:
+To run the benchmarks, you can use the scripts contained in the following directories:
 ```bash
 .
-├── benchmark_tarzan.sh
-├── benchmark_tchecker.sh
-├── benchmark_uppaal.sh
-├── compact_tables.py
-├── generate_benchmark_summary.sh
-├── generate_latex_tables.py
-├── helpers
-│   ├── sh_network_ta.sh
-│   └── sh_single_ta.sh
-└── run_all.sh
+├── benchmarks
+│   ├── benchmark_executables
+│   │   ├── andOrOriginal.cpp
+│   │   ├── bando.cpp
+│   │   ├── boolean.cpp
+│   │   ├── booleanBroadcast.cpp
+│   │   ├── booleanCommitted.cpp
+│   │   ├── bridge.cpp
+│   │   ├── clockbankBroadcast.cpp
+│   │   ├── clockbankCommitted.cpp
+│   │   ├── csma.cpp
+│   │   ├── exSITH.cpp
+│   │   ├── fas.cpp
+│   │   ├── fischer.cpp
+│   │   ├── flipflop.cpp
+│   │   ├── flipflopPunctual.cpp
+│   │   ├── flower.cpp
+│   │   ├── gates.cpp
+│   │   ├── gatesCommitted.cpp
+│   │   ├── latch.cpp
+│   │   ├── lynch.cpp
+│   │   ├── maler.cpp
+│   │   ├── medicalWorkflow.cpp
+│   │   ├── medicalWorkflowBroadcast.cpp
+│   │   ├── mpeg2.cpp
+│   │   ├── mpeg2Broadcast.cpp
+│   │   ├── pagerank.cpp
+│   │   ├── rcp.cpp
+│   │   ├── ring.cpp
+│   │   ├── simple.cpp
+│   │   ├── soldiers.cpp
+│   │   ├── srLatch.cpp
+│   │   └── trainAHV93.cpp
+│   ├── benchmark_scripts
+│   │   ├── benchmark_tarzan.sh
+│   │   ├── benchmark_tchecker.sh
+│   │   ├── benchmark_uppaal.sh
+│   │   ├── compact_tables.py
+│   │   ├── generate_benchmark_summary.sh
+│   │   ├── generate_latex_tables.py
+│   │   ├── generate_latex_tables_2tools.py
+│   │   ├── helpers
+│   │   └── run_all.sh
+│   ├── benchmarksFlat
+│   │   ├── fischerFlat
+│   │   ├── trainAHV93Flat
+│   │   └── vikingsFlat
+│   ├── converters
+│   │   ├── convert_xta_to_liana.py
+│   │   └── convert_xta_to_tck.py
+│   └── models
+│       ├── andOrOriginal
+│       ├── bando
+│       ├── boolean
+│       ├── booleanBroadcast
+│       ├── booleanCommitted
+│       ├── bridge
+│       ├── clockbankBroadcast
+│       ├── clockbankCommitted
+│       ├── csma
+│       ├── exSITH
+│       ├── fas
+│       ├── fischer
+│       ├── flipflop
+│       ├── flipflopPunctual
+│       ├── flower
+│       ├── gates
+│       ├── gatesCommitted
+│       ├── latch
+│       ├── lynch
+│       ├── maler
+│       ├── medicalWorkflow
+│       ├── medicalWorkflowBroadcast
+│       ├── mpeg2
+│       ├── mpeg2Broadcast
+│       ├── pagerank
+│       ├── rcp
+│       ├── ring
+│       ├── simple
+│       ├── soldiers
+│       ├── srLatch
+│       └── trainAHV93
+├── benchmarks_backwards
+│   ├── backwards_executables
+│   │   ├── fischer_backward.cpp
+│   │   ├── flower_backward.cpp
+│   │   ├── generic_backward_tests.cpp
+│   │   └── trainAHV93_backward.cpp
+│   └── backwards_scripts
+│       └── run_backwards_tests.sh
+└─── benchmarks_games
+    ├── games_executables
+    │   ├── med_app
+    │   └── production_cell
+    ├── games_scripts
+    │   └── run_games_tests.sh
+    └── models
+        ├── med_app
+        └── production_cell
 ```
-To perform all benchmarks, you can simply execute the `run_all.sh` script, which will run benchmarks for TARZAN, Uppaal, and TChecker.
+To perform all forward reachability benchmarks, you can simply execute the `run_all.sh` script, which will run benchmarks for TARZAN, Uppaal, and TChecker.
 You can call it as follows:
 ```bash
 ./run_all.sh NUM_RUNS TIMEOUT PATH_TO_VERIFYTA PATH_TO_TCK-REACH
@@ -54,29 +152,34 @@ Notice that setting 5 runs over a timeout of 600 seconds required more than 12 h
 
 Since `run_all.sh` simply orchestrate the execution of the scripts contained in the `TARZAN/benchmark_scripts` directory, it is easy to infer how to manually execute them.
 
+To correctly execute the scripts for backward reachability or for TCGs please refer to the comments in the scripts themselves.
+
 
 ## Checking the Results
 
-Assuming benchmarks were run using the `run_all.sh` script, the results can be retrieved from the `output` directory, whose tree structure is represented as follows:
+Assuming forward reachability benchmarks were run using the `run_all.sh` script, the results can be retrieved from the `output` directory, whose tree structure is represented as follows:
 ```bash
 .
 ├── benchmark_summary.txt
+├── backwards_tarzan_results
 ├── benchmark_tarzan_results
 │   ├── and_or_original
 │   ...
-│   └── vikings
+│   └── trainAHV93
 ├── benchmark_tchecker_results
 │   ├── and_or_original
 │   ...
-│   └── vikings
+│   └── trainAHV93
 ├── benchmark_uppaal_results
 │   ├── and_or_original
 │   ...
-│   └── vikings
+│   └── trainAHV93
 ├── latex_results
 │   ├── benchmark_results.pdf
 │   ├── benchmark_results.tex
 │   └── benchmark_tables.tex
+├── games_tarzan_results
+├── strategy_graphs
 └── TARZAN
     ├── include
     └── lib
@@ -85,6 +188,8 @@ Note that when running benchmarks with short timeouts (e.g., 1 second), results 
 
 Results can then be conveniently visualized by opening the `benchmark_results.pdf` file.
 Other .txt files contain more detailed results as originally returned by the tools.
+
+The same applies when running backwards benchmarks or benchmarks for solving and synthesizing winning controller strategies for TCGs.
 
 ---
 
