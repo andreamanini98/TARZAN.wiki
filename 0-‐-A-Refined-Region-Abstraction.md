@@ -4,25 +4,26 @@ While this new representation may induce a finer partitioning of the state space
 
 ## Representing Regions with Ordered Clock Partitions
 
-We introduce a new representation of the region abstraction that captures the order in which clocks become unbounded, i.e., their value exceeds the maximum constant appearing in a TA, which we assume to be equal for all clocks and denoted by cm. 
-For bounded clocks, i.e., those with value up to cm, only the ordering of their fractional parts is preserved.
+We introduce a new representation of the region abstraction that captures the order in which clocks become unbounded, i.e., their value exceeds the maximum constant appearing in a TA $\mathcal{A} = (\mathit{Act}, Q, Q_0, X_{\mathcal{A}}, T, \mathit{Inv})$.
+Given a clock $x$, we denote by $c_x$ the maximum constant with which it is compared in $\mathcal{A}$, and write $c_m = \max_{x \in X_{\mathcal{A}}} c_x$. 
+For bounded clocks, i.e., those with value up to $c_m$, only the ordering of their fractional parts is preserved.
 
-Let A = (Act, Q, Q0, XA, T) be a TA, q in Q, and l,r in N be two integers such that l+r <= size(XA). 
-We denote by Xi subset of XA a subset of clocks of A, for -l <= i <= r. 
-We require that these subsets induce a partition of XA, i.e., XA = union(Xi) and, for all indices -l <= i,j <= r such that i != j, Xi intersect Xj = empty. 
-Finally, we introduce a function h : XA -> {0, ..., cm} that assigns an integer value to each clock in XA. 
-A region of A can be represented as follows:
+Let $\mathcal{A} = (\mathit{Act}, Q, Q_0, X_{\mathcal{A}}, T, \mathit{Inv})$ be a TA, let $q \in Q$, and let $\boldsymbol{\ell},\mathfrak{r} \in \mathbb{N}$ be two integers such that $\boldsymbol{\ell}+\mathfrak{r} \le |X_{\mathcal{A}}|$. 
+We denote by $X_i \subseteq  X_{\mathcal{A}}$ a subset of clocks of $\mathcal{A}$, for $-\boldsymbol{\ell} \le i \le \mathfrak{r}$. 
+We require that these subsets induce a partition of $X_{\mathcal{A}}$, i.e., $X_{\mathcal{A}} = \bigcup_{i}X_i$ and, for all indices $-\boldsymbol{\ell} \le i,j \le \mathfrak{r}$ such that $i \neq j$, it holds that $X_i \cap X_j = \varnothing$. 
+Finally, we introduce a function $h :  X_{\mathcal{A}} \rightarrow \{0, \dots, c_m\}$ that assigns an integer value to each clock in $X_{\mathcal{A}}$. 
+A region of $\mathcal{A}$ can be represented as follows (using a so-called region structure):
 
-<p align="center">
-R := { q, h, X_-l, X_-(l-1), ..., X_-1, X_0, X_1, ..., X_(r-1), X_r } &nbsp;&nbsp;&nbsp; (1)
-</p>
+$$
+\mathcal{R} := \langle q, h, X_{-\boldsymbol{\ell}}, X_{-(\boldsymbol{\ell}-1)}, \dots, X_{-1}, X_0, X_1, \dots, X_{(\mathfrak{r}-1)}, X_{\mathfrak{r}} \rangle.
+$$
 
-In particular, the set X_0 is always present even if empty, while the other sets are omitted when empty. 
-The sets X_-l, ..., X_-1 represent unbounded clocks, capturing the ordering in which the clocks become unbounded (e.g., all clocks in X_-1 become unbounded simultaneously and before all clocks in X_-2). 
-Conversely, the sets X_1, ..., X_r represent bounded clocks, capturing the ordering of their fractional parts (e.g., the fractional parts of all clocks in X_1 are equal and less than the fractional parts of all clocks in X_2). 
-X_0 contains bounded clocks that have no fractional part (we also say these clocks are in the unit). 
-The integers l and r denote the number of sets containing unbounded and bounded clocks, respectively (r does not consider bounded clocks in X_0). 
-Their values are automatically updated whenever a set is inserted into or removed from R.
+In particular, the set $X_0$ is always present even if empty, while the other sets are omitted when empty. 
+The sets $X_{-\boldsymbol{\ell}}, \dots, X_{-1}$ represent unbounded clocks, capturing the ordering in which the clocks become unbounded (e.g., all clocks in $X_{-1}$ become unbounded simultaneously and before all clocks in $X_{-2}$). 
+Conversely, the sets $X_1, \dots, X_{\mathfrak{r}}$ represent bounded clocks, capturing the ordering of their fractional parts (e.g., the fractional parts of all clocks in $X_1$ are equal and less than the fractional parts of all clocks in $X_2$). 
+$X_0$ contains bounded clocks that have no fractional part (we also say these clocks are in the unit). 
+The integers $\boldsymbol{\ell}$ and $\mathfrak{r}$ denote the number of sets containing unbounded and bounded clocks, respectively ($\mathfrak{r}$ does not consider bounded clocks in $X_0$). 
+Their values are automatically updated whenever a set is inserted into or removed from $\mathcal{R}$.
 
 ## Region Implementation in TARZAN
 
