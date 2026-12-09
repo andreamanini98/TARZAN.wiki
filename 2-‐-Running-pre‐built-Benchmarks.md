@@ -152,7 +152,7 @@ Notice that setting 5 runs over a timeout of 600 seconds required more than 12 h
 
 Since `run_all.sh` simply orchestrate the execution of the scripts contained in the `TARZAN/benchmark_scripts` directory, it is easy to infer how to manually execute them.
 
-To correctly execute the scripts for backward reachability or for TCGs please refer to the comments in the scripts themselves.
+To correctly execute the scripts for backward reachability or for TCGs refer to the comments in the scripts themselves.
 
 
 ## Checking the Results
@@ -189,7 +189,7 @@ Note that when running benchmarks with short timeouts (e.g., 1 second), results 
 Results can then be conveniently visualized by opening the `benchmark_results.pdf` file.
 Other .txt files contain more detailed results as originally returned by the tools.
 
-The same applies when running backwards benchmarks or benchmarks for solving and synthesizing winning controller strategies for TCGs (though in this case results will not be displayed in `benchmark_results.pdf` but require manual inspection).
+The same applies when running backwards benchmarks or benchmarks for solving and synthesizing winning controller strategies for TCGs (in this case results will not be shown in `benchmark_results.pdf`, but require manual inspection).
 
 ---
 
