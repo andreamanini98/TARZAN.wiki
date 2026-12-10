@@ -373,7 +373,7 @@ In the following, we list several other winning conditions that may be used with
   ([depot], [(x, ==, 0), (y, >=, 25), (y, <=, 30)])) )                                               
 ```
 
-**`until7.txt`**                          
+**`until8.txt`**                          
 ```
 ( NEXT
   (([press], [(y, >, 0), (y, <=, 10)]
