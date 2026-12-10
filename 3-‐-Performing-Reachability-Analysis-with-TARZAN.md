@@ -222,7 +222,7 @@ constexpr int n = 5;
 ```
 
 Next, we need to change the target locations.
-Since we are going backwards, we must reach an initial location (which in this case is q0):
+Since we are going backwards, we must reach an initial location (which in this case is $q_0$):
 ```cpp
 const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
 const int initialLocationIdx = locToIntMap.at("q0");
@@ -236,15 +236,15 @@ First, we define the integer values of clocks:
 const std::vector h = { 0, 0, 0, 0, 1 };
 ```
 
-Then, specify the unbounded clocks (in this case, only y):
+Then, specify the unbounded clocks (in this case, only $y$):
 ```cpp
 boost::dynamic_bitset<> unbounded(n);
 unbounded[cIdx(n, 4)] = true;
 std::deque<boost::dynamic_bitset<>> unboundedVec{};
 unboundedVec.push_front(unbounded);
 ```
-Note that clocks are numbered from index 0 up to n-1.
-In the flower example, the indices are as follows: x1-0, x2-1, x3-2, x4-3, y-4.
+Note that clocks are numbered from index $0$ up to $n-1$.
+In the flower example, the indices are as follows: $x_1-0$, $x_2-1$, $x_3-2$, $x_4-3$, and $y-4$.
 The `cIdx()` function is a TARZAN utility that allows easy indexing when dealing with clocks.
 
 Then, we declare the bounded clocks with nonzero fractional part (none in this example):
@@ -286,9 +286,9 @@ Once executed, the results should be:
 ```txt
 An initial region is reachable
 Number of regions: 166
-Total time       : 1177 microseconds.
+Total time       : 263 microseconds.
 ```
-Again, the number of regions should match, while timing may differ.
+Again, the number of regions must match, while timing may differ.
 
 Notice that the execution does not automatically terminate after a backward reachability function is called (this has been done to allow an easy extension of TARZAN to, e.g., Timed Games).
 This behavior can be changed by uncommenting the `#define BACKWARD_EARLY_EXIT` preprocessor directive inside the `RTS.cpp` file **before** building TARZAN.
@@ -306,7 +306,7 @@ int main()
 
     // Parsing a TA from a textual Liana representation.
     const std::string automatonFileName = "flower.txt";
-    const std::string path = "/Users/echo/Desktop/usingLibraryTest/";
+    const std::string path = "/Users/echo/Desktop/usingLibraryTest/"; // put your correct path here
     const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
 
     // Building an RTS object used for reachability analysis.
