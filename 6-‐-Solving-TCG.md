@@ -279,7 +279,7 @@ int main()
 
 ## Winning Conditions Examples
 
-In the following, we list several other winning conditions that may be used with the Cell described above:
+In the following, we list several other winning conditions that may be used with the Cell described above (the names given to the winning conditions are not related to the names of the files in the TARZAN repo):
 
 #### Reachability
 
@@ -371,6 +371,16 @@ In the following, we list several other winning conditions that may be used with
   (([feed, table, robot_p, fall_p, press, robot_d, fall_d], [(y, >, 0), (x, >=, 0), (x, <=, 3)])
     UNTIL
   ([depot], [(x, ==, 0), (y, >=, 25), (y, <=, 30)])) )                                               
+```
+
+**`until7.txt`**                          
+```
+( NEXT
+  (([press], [(y, >, 0), (y, <=, 10)]
+      ||
+    [feed, table, robot_p, fall_p, robot_d, fall_d], [(y, >, 0)])
+      UNTIL
+    ([depot], [(y, >=, 25), (y, <=, 30)])) )
 ```
 
 ---
