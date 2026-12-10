@@ -1,30 +1,32 @@
 Based on the previous Production Cell example, we show how to use TARZAN to synthesize winning controller strategies for a given TCG.
-We therefore assume to have a working environment akin to that shown in the previous page.
+We therefore assume to have a working environment akin to that shown in the previous section.
 
 ## Strategy Graphs
 
 Strategies are computed from a Strategy Graph (SG), i.e., a data structure that allows to derive all the necessary information to synthesize winning controller strategies.
-Each node of a SG is a region; edges correspond to moves (according to the move definition of TCG), i.e., each edge represents a delay and a discrete transition in the original Region Transition System (RTS).
+Each node of a SG is a region; edges correspond to moves (according to the move definition of TCGs), i.e., each edge represents a delay and a discrete transition in the original Region Transition System (RTS).
 Over the edges of a SG, the clock valuation prior to the corresponding move is also reported: this allows to derive information on the chosen delays (both in the case of controller or environment regions).
 
 The SG is directly constructed when solving a given TCG.
-Since a SG encodes all possible winning strategies, it can then be traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
+Since a SG encodes all possible winning strategies (depending on the given winning condition, as detailed in [1]), it can then be traversed from one of its initial states (corresponding to an initial region) until a termination condition is satisfied, thus returning a single winning controller strategy.
+
 During exploration, all possible ways in which the nondeterminism is resolved by the environment must be considered (both over actions and delays); hence, a winning controller strategy is actually: 
 - A directed acyclic subgraph of the original SG in case of reachability winning conditions.
 - A subgraph of the original SG in case of safety winning conditions.
 
-SG and plays that are winning for the controller can be visualised for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions).
-A blue state (with an incoming arrow) in a SG represents an initial region, while green states (when present) represent the goal regions the controller must reach to win a game (such target regions do not appear in safety TCG).
+SG and plays that are winning for the controller can be visualised for every winning condition supported by TARZAN (reference to the previous pages for the supported winning conditions) except for Nested Until winning conditions (as this would require the development of different strategy synthesis algorithms, which is currently under study).
+A blue state (with an incoming arrow) in a SG represents an initial region, while green states (when present) represent the goal regions the controller must reach to win a game (such target regions do not appear in safety TCGs).
 
 #### ! WARNING !
-In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCG, but does not capture all possible strategies for such reachability games.
+In the current version, the SG for reachability winning conditions is cycle-free. This ensures to avoid using additional memory structures when synthesizing winning controller strategies for reachability TCGs, but does not capture all possible strategies for such reachability games.
+Nonetheless, an acyclic SG for reachability TCGs guarantees that the synthesizes strategies require the minimum number of moves to reach a goal state.
 
-In the following, a clock valuation is represented a follows: `x: (integer_value, fractional_part)`, where `integer_value` is the integer value of clock `x`, while `fractional_part` denotes whether `x` has a fractional part greater than zero (`frac > 0`) or it has no fractional part at all (`frac = 0`).
+In the following, a clock valuation is represented a follows: `x: (integer_value, fractional_part)`, where `integer_value` is the integer value of clock $x$, while `fractional_part` denotes whether $x$ has a fractional part greater than zero (`frac > 0`) or it has no fractional part at all (`frac = 0`).
 
 ## Visualising the Strategy Graph
 
 We illustrate how to generate a SG for the Production Cell (hereafter referred to as Cell).
-The Cell has already been presented in the previous page, hence we assume to start from such development environment.
+The Cell has already been presented in the previous section, hence we assume to start from such development environment.
 
 #### Reachability
 
@@ -42,7 +44,7 @@ const region::RTSArena rts(arena, phi, true);
 The corresponding generator function must then be called as:
 ```cpp
 // Generating a Strategy Graph.
-rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi);
+rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi); // put your correct path here
 ```
 
 Notice that the above path (representing the path in which to store the result) must end with the name of the desired .dot file.
@@ -63,11 +65,11 @@ The complete `main.cpp` file is the following:
 int main()
 {
     // Parsing the Timed Arena of the Cell.
-    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt"; // put your correct path here
     const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 
     // Parsing the winning condition.
-    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
     const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
 
     // Defining a Region Transition System representing the game.
@@ -78,7 +80,7 @@ int main()
     // std::cout << rts.to_string() << std::endl;
 
     // Generating a Strategy Graph.
-    rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi);
+    rts.strategyGraphToDot("/Users/echo/Desktop/usingLibraryTest/g1.dot", phi); // put your correct path here
 
     return 0;
 }
@@ -97,8 +99,8 @@ Once executed, the structure of your project should be similar to (assuming a .s
 ```
 
 The SG generated in this example is the following (click it to open it):
-<a href="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" target="_blank">
-  <img width="100%" alt="g1reachability" src="https://github.com/user-attachments/assets/a2feb9cb-b41d-4d97-9856-0198a7ffec5d" />
+<a href="https://github.com/user-attachments/assets/52815774-6f1d-4a5a-8e09-88186f039a71" target="_blank">
+  <img width="100%" alt="g1reachability" src="https://github.com/user-attachments/assets/52815774-6f1d-4a5a-8e09-88186f039a71" />
 </a>
 
 #### Safety
@@ -110,8 +112,8 @@ We assume now that `winning_condition.txt` encodes the following safety property
 ```
 
 The SG generated in this example is the following (click it to open it):
-<a href="https://github.com/user-attachments/assets/becf5991-58c4-4eae-9774-de9e817a5c12" target="_blank">
-  <img width="100%" alt="g1safety" src="https://github.com/user-attachments/assets/becf5991-58c4-4eae-9774-de9e817a5c12" />
+<a href="https://github.com/user-attachments/assets/330f1178-7cf8-42a8-a650-7bb0339e4380" target="_blank">
+  <img width="100%" alt="g1safety" src="https://github.com/user-attachments/assets/330f1178-7cf8-42a8-a650-7bb0339e4380" />
 </a>
 
 #### Conjunction of Next
@@ -133,8 +135,8 @@ const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormula
 ```
 
 The SG generated in this example is the following (click it to open it):
-<a href="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" target="_blank">
-  <img width="100%" alt="g1andnext" src="https://github.com/user-attachments/assets/3f429299-c5a2-4b60-ac53-ed4eaeefba3b" />
+<a href="https://github.com/user-attachments/assets/594a8f56-202b-4f89-bda1-d232dfb391d6" target="_blank">
+  <img width="100%" alt="g1andnext" src="https://github.com/user-attachments/assets/594a8f56-202b-4f89-bda1-d232dfb391d6" />
 </a>
 
 Notice that, in this case, each location name also has an integer suffix, which represents the number of moves performed so far during the game.
@@ -760,6 +762,10 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
 ```
 
 The region with a star inside represents the target region reached by the controller.
+
+## References
+
+[1] A. Manini, M. Rossi, and P. San Pietro, "Timed Games Under Environmental Interference with Real-Time Objectives", arXiv:2611.06450 [cs.LO], 2026. Available: https://arxiv.org/abs/2611.06450.
 
 ---
 
