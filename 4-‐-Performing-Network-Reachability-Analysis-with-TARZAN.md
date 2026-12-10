@@ -54,42 +54,7 @@ find_package(TARZAN REQUIRED)
 target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
 
-The network consists of a gate, a controller, and four trains:
-```txt
-create automaton gate
-{
-    clocks 
-    { 
-        y; 
-    }
-    
-    actions 
-    { 
-        a, lower, raise; 
-    }
-
-    integers 
-    { 
-        cnt; 
-    }
-
-    locations 
-    {
-        gate0 <ini: T                   >,
-        gate1 <ini: F, inv: [(y, <=, 1)]>,
-        gate2 <ini: F                   >,
-        gate3 <ini: F, inv: [(y, <=, 2)]>;
-    }
-
-    transitions 
-    {
-        (gate1, a, [(y, <=, 1)], [], gate2),
-        (gate2, raise?, [], [y], gate3),
-        (gate0, lower?, [], [y], gate1),
-        (gate3, a, [(y, >=, 1), (y, <=, 2)], [], gate0);
-    }
-}
-```
+The network consists of a controller, a gate, and four trains:
 ```txt
 create automaton controller
 {
@@ -127,6 +92,41 @@ create automaton controller
         (controller3, raise!, [(z, <=, 1)], [], controller0),
         (controller3, approach!, [(z, <=, 1)], [], [cnt = cnt + 1], controller2),
         (controller1, lower!, [(z, ==, 1)], [], controller2);
+    }
+}
+```
+```txt
+create automaton gate
+{
+    clocks 
+    { 
+        y; 
+    }
+    
+    actions 
+    { 
+        a, lower, raise; 
+    }
+
+    integers 
+    { 
+        cnt; 
+    }
+
+    locations 
+    {
+        gate0 <ini: T                   >,
+        gate1 <ini: F, inv: [(y, <=, 1)]>,
+        gate2 <ini: F                   >,
+        gate3 <ini: F, inv: [(y, <=, 2)]>;
+    }
+
+    transitions 
+    {
+        (gate1, a, [(y, <=, 1)], [], gate2),
+        (gate2, raise?, [], [y], gate3),
+        (gate0, lower?, [], [y], gate1),
+        (gate3, a, [(y, >=, 1), (y, <=, 2)], [], gate0);
     }
 }
 ```
