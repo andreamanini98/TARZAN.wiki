@@ -1,14 +1,26 @@
 We now present a guided example illustrating how to use TARZAN to solve a given TCG.
-Before proceeding, ensure that TARZAN and all its required dependencies have already been installed on your local machine.
+Before proceeding, ensure that TARZAN and all its required dependencies have already been installed on your machine.
 Furthermore, ensure OpenMP is available on your system if parallelization is active.
 
 ## A Production Cell
 
-The following is an example of a Timed Arena modeling a Production Cell (also referred to as Cell).
-<img alt="cell" src="https://github.com/user-attachments/assets/375de2d7-155f-4317-892c-b34edab0af9b" />
-The Cell orchestrates the sequential automated processing of metal plates. At the beginning, an unprocessed plate is transported from a feed belt (feed) to a rotary table (table). A two-armed robot then manages the subsequent transit: arm P (robotp) extracts the plate from the table to load a press (press), while arm D (robotd) transfers the pressed plate to the final deposit (depot). To maintain a continuous cycle, a crane finally refills the feed belt with raw material taken from the deposit. Notably, if the robot moves too quickly or holds a plate for too long, physical instability may cause the plate to fall to the ground (fallp and falld). The Cell also features different operational modalities, which can be set by a human operator, including a fast mode, requiring that the clock x at every station of the Cell never exceeds three time units (0 ≤ x ≤ 3).
+The following is an example of a TAr modeling a Production Cell (also referred to as Cell).
 
-## Updating the CMakeLists.txt
+<p center="true">
+<img alt="cell" src="https://github.com/user-attachments/files/36163031/ProductionCell.pdf" width=100% />
+</p>
+
+The Cell orchestrates the sequential automated processing of metal plates.
+At the beginning, an unprocessed plate is transported from a feed belt ($\mathit{feed}$) to a rotary table ($\mathit{table}$). 
+A two-armed robot then manages the subsequent transit: arm $P$ ($\mathit{robot_p}$) extracts the plate from the table to load a press ($\mathit{press}$), while arm $D$ ($\mathit{robot_d}$) transfers the pressed plate to the final deposit ($\mathit{depot}$). 
+To maintain a continuous cycle, a crane finally refills the feed belt with raw material taken from the deposit.
+Notably, if the robot moves too quickly or holds a plate for too long, physical instability may cause the plate to fall to the ground ($\mathit{fall_p}$ and $\mathit{fall_d}$).
+Since the time required to restore fallen plates to the feed belt is not under the Cell’s control, $\mathit{fall_p}$ and $\mathit{fall_d}$ represent environment locations and are therefore depicted as squares.
+The Cell also features different operational modalities,
+which can be set by a human operator, including a fast loading mode, requiring that every loading of plates into the press happens within at most $\alpha$ time units from the beginning of the Cell’s execution.
+Notably, these modalities are not explicitly modeled in the TAr depicted above, but can instead be directly specified in the winning condition. For instance, $\alpha$ can be used as a constant in a clock constraint of the corresponding winning condition.
+
+## Setting Up the Project
 
 Since TARZAN may rely on OpenMP parallelization, we provide an updated version of the `CMakeLists.txt` file:
 
