@@ -175,11 +175,11 @@ The complete `main.cpp` file is the following:
 int main()
 {
     // Parsing the Timed Arena of the Cell.
-    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt"; // put your correct path here
     const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 
     // Parsing the winning condition.
-    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
     const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
 
     // Defining a Region Transition System representing the game.
@@ -296,7 +296,7 @@ Once executed, one play will be printed on terminal as follows:
   └──────────────────────────────────────────┘
 ```
 
-The region with a star inside (the last one in the SG path above) represents the target region reached by the controller.
+The region with a star inside (the last one in the play above) represents the target region reached by the controller.
 
 #### Safety
 
@@ -592,8 +592,8 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
   └──────────────────────────────────────────┘
           │
           ├─ Move clock valuation:
-          │  x := (3, frac = 0)
-          │  y := (19, frac = 0)
+          │  x := (1, frac = 0)
+          │  y := (17, frac = 0)
           │
           ├─ Action: takePlate_p
           ├─ Guard: x >= 1 && x <= 3
@@ -605,12 +605,12 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
     ──────────
     robot_p [c]
     x := (0, frac = 0)
-    y := (19, frac = 0)
+    y := (17, frac = 0)
   └──────────────────────────────────────────┘
           │
           ├─ Move clock valuation:
           │  x := (4, frac = 0)
-          │  y := (23, frac = 0)
+          │  y := (21, frac = 0)
           │
           ├─ Action: toPress
           ├─ Guard: x <= 4
@@ -622,12 +622,12 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
     ──────────
     press [c]
     x := (0, frac = 0)
-    y := (23, frac = 0)
+    y := (21, frac = 0)
   └──────────────────────────────────────────┘
           │
           ├─ Move clock valuation:
-          │  x := (5, frac = 0)
-          │  y := (28, frac = 0)
+          │  x := (4, frac > 0)
+          │  y := (25, frac > 0)
           │
           ├─ Action: takePlate_d
           ├─ Guard: x >= 3 && x <= 5
@@ -639,12 +639,12 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
     ──────────
     robot_d [c]
     x := (0, frac = 0)
-    y := (28, frac = 0)
+    y := (25, frac > 0)
   └──────────────────────────────────────────┘
           │
           ├─ Move clock valuation:
-          │  x := (3, frac = 0)
-          │  y := (31, frac = 0)
+          │  x := (3, frac > 0)
+          │  y := (29, frac > 0)
           │
           ├─ Action: toDepot
           ├─ Guard: x >= 3 && x <= 6
@@ -656,11 +656,11 @@ Then, a winning controller and_next conjunction play for such TCG is the followi
     ──────────
     depot [c]
     x := (0, frac = 0)
-    y := (31, frac = 0)
+    y := (29, frac > 0)
   └──────────────────────────────────────────┘
           │
           ├─ Move clock valuation:
-          │  x := (1, frac = 0)
+          │  x := (2, frac > 0)
           │  y := (32, frac = 0)
           │
           ├─ Action: newPlate
