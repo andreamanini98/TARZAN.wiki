@@ -22,15 +22,14 @@ Notably, these modalities are not explicitly modeled in the TAr depicted above, 
 
 ## Setting Up the Project
 
-Since TARZAN may rely on OpenMP parallelization, we provide an updated version of the `CMakeLists.txt` file:
+Since TARZAN relies on OpenMP parallelization, recall to enable (or disable) it from the `CMakeLists.txt` file:
 
 ```cmake
-cmake_minimum_required(VERSION 3.31)
-project(usingLibraryTest)
-
+cmake_minimum_required(VERSION 3.22)
+project(newTARZANProject)
 set(CMAKE_CXX_STANDARD 20)
 
-add_executable(usingLibraryTest main.cpp)
+add_executable(newTARZANProject main.cpp)
 
 # If you do not have Abseil conflicts, you can remove those lines.
 set(ANACONDA_PATH "/opt/anaconda3" CACHE PATH "Path to Anaconda installation to ignore.")
@@ -39,11 +38,14 @@ if(ANACONDA_PATH)
     message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
 endif()
 
+# If you already have a version of Abseil installed (e.g., through Homebrew or Anaconda), uncomment the following line.
+# This allows to use the Abseil installed together with TARZAN with FetchContent, since libTARZAN.a is built against that version.
+# set(absl_DIR "/usr/local/lib/cmake/absl")
+
 # Toggles to enable or disable optimizations.
 option(ENABLE_OPTIMIZATION "Enable O3 optimization level." ON)
 option(ENABLE_OPENMP "Enable OpenMP parallelization." ON)
 
-# If O3 is ON, then enable the corresponding compiler optimization.
 if (ENABLE_OPTIMIZATION)
     if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
@@ -51,7 +53,7 @@ if (ENABLE_OPTIMIZATION)
     endif ()
 endif ()
 
-# If OpenMP is ON, enable it using libomp.
+# Recall that testing was performed on macOS. Linux paths for omp may differ or be unnecessary.
 if (ENABLE_OPENMP)
     if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
         # Homebrew libomp paths.
@@ -60,16 +62,16 @@ if (ENABLE_OPENMP)
         set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp")
         # Add include path.
         include_directories(${LIBOMP_INCLUDE_DIR})
-        target_link_directories(usingLibraryTest PRIVATE ${LIBOMP_LIB_DIR})
+        target_link_directories(newTARZANProject PRIVATE ${LIBOMP_LIB_DIR})
         message(STATUS "OpenMP enabled.")
     endif ()
 endif ()
 
 find_package(TARZAN REQUIRED)
-target_link_libraries(usingLibraryTest PRIVATE TARZAN::TARZAN)
+target_link_libraries(newTARZANProject PRIVATE TARZAN::TARZAN)
 ```
 
-Then, the Timed Arena modeling the Cell is given as follows:
+Then, the TAr modeling the Cell is given as follows:
 ```txt
 create arena production_cell
 {
@@ -106,7 +108,7 @@ create arena production_cell
         (press,   takePlate_d, [(x, >=, 3), (x, <=, 5)], [x], robot_d),
         (robot_d, toDepot,     [(x, <, 3)],              [x], fall_d),
         (robot_d, toDepot,     [(x, >=, 4)],             [x], fall_d),
-        (fall_d,  restore_d,   [(x, >, 1), (x, <=, 5)],  [],  feed),
+        (fall_d,  restore_d,   [(x, >, 1), (x, <, 2)],   [],  feed),
         (robot_d, toDepot,     [(x, >=, 3), (x, <=, 6)], [x], depot),
         (depot,   newPlate,    [],                       [x], feed);
     }
@@ -114,7 +116,7 @@ create arena production_cell
 ```
 
 Finally, a winning condition is required to properly define a TCG.
-In this example, we will check a simple reachability property, where the controller must reach location depot within 11 time units.
+In this example, we will check a simple reachability property, where the controller must reach location $\mathit{depot}$ within 11 time units.
 Its corresponding file is given as follows:
 ```txt
 ( DIAMOND ([depot],[(y, >, 0),(y, <=, 11)]) )
@@ -146,7 +148,7 @@ Then, inside the `main()` function, we must parse the Cell...
 
 ```cpp
 // Parsing the Timed Arena of the Cell.
-const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt"; // put your correct path here
 const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 ```
 
@@ -154,7 +156,7 @@ const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath
 
 ```cpp
 // Parsing the winning condition.
-const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
 const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
 ```
 
@@ -162,10 +164,10 @@ To properly declare a TCG, we must define a Region Transition System as follows:
 
 ```cpp
 // Defining a Region Transition System representing the game.
-const region::RTSArena rts(arena, phi, false);
+region::RTSArena rts(arena, phi, false);
 ```
 Note that here the third constructor parameter `false` means that winning controller strategies must not be synthesized.
-For additional information on how to synthesize winning controller strategies, refer to the next page.
+For additional information on how to synthesize winning controller strategies, refer to the next section.
 
 Solving the game simply requires to call the following function:
 
@@ -185,15 +187,15 @@ The complete `main.cpp` file is the following:
 int main()
 {
     // Parsing the Timed Arena of the Cell.
-    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt"; // put your correct path here
     const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 
     // Parsing the winning condition.
-    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
     const cltloc::ast::generalCLTLocFormula phi = TARZAN::parseGeneralCLTLocFormula(formulaPath);
 
     // Defining a Region Transition System representing the game.
-    const region::RTSArena rts(arena, phi, false);
+    region::RTSArena rts(arena, phi, false);
 
     // Convenient printing for debug.
     // std::cout << phi << std::endl;
@@ -208,13 +210,13 @@ int main()
 
 Once executed, the output should look similar to the following:
 ```txt
-Total time:              16712.9 microseconds
-Total iterations:        6
+Total time:              19732 microseconds
+Total iterations:        7
 Total starting regions:  440
 Total regions in setPhi: 0
-Total stored regions:    495
+Total stored regions:    491
 VICTORY
-Total time including region generation: 17604.1 microseconds
+Total time including region generation: 20705 microseconds
 1
 ```
 
@@ -222,6 +224,7 @@ Time may vary depending on whether OpenMP is enabled and on your machine specifi
 
 ## Solving Conjunction of Next Formulae TCG
 
+The following observations also applies when dealing with a nesting of Until operators.
 To solve a TCG in which the winning condition is a conjunction of next formula, such as the following:
 
 ```txt
@@ -236,7 +239,7 @@ the winning condition parsing must be slightly adapted as follows:
 
 ```cpp
 // Parsing the winning condition.
-const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
 const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
 ```
 
@@ -253,15 +256,15 @@ The resulting `main.cpp` file is then:
 int main()
 {
     // Parsing the Timed Arena of the Cell.
-    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt";
+    const std::string arenaPath = "/Users/echo/Desktop/usingLibraryTest/production_cell.txt"; // put your correct path here
     const timed_automaton::ast::timedArena arena = TARZAN::parseTimedArena(arenaPath);
 
     // Parsing the winning condition.
-    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt";
+    const std::string formulaPath = "/Users/echo/Desktop/usingLibraryTest/winning_condition.txt"; // put your correct path here
     const cltloc::ast::conjunctionOfFormulae phi = TARZAN::parseConjunctionOfFormulae(formulaPath);
 
     // Defining a Region Transition System representing the game.
-    const region::RTSArena rts(arena, phi, false);
+    region::RTSArena rts(arena, phi, false);
 
     // Convenient printing for debug.
     // std::cout << phi << std::endl;
@@ -283,18 +286,23 @@ In the following, we list several other winning conditions that may be used with
 **`reachability0.txt`**
 ```
 ( DIAMOND ([depot], [(y, >, 0), (y, <=, 9)]) )
+```     
+
+**`reachability1.txt`**
+```
+( DIAMOND ([depot], [(y, >, 0), (y, <=, 11)]) )
 ```        
 
 #### Safety
 
 **`safety0.txt`**
 ```
-(BOX ([feed, table, robot_p, press, robot_d, depot], []))                                     
+( BOX ([feed, table, robot_p, press, robot_d, depot], []) )                                     
 ```
                                                    
 **`safety1.txt`**
 ```
-(BOX ([feed, robot_p, press, robot_d, depot], []))
+( BOX ([feed, robot_p, press, robot_d, depot], []) )
 ```
 
 #### Until
