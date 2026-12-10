@@ -56,7 +56,7 @@ The currently supported winning conditions are listed below (phi ($\varphi$), ps
 | Reachability (until) | `phi U psi` | The controller can reach a state in which $\psi$ holds true and, until such state is reached, every other state must be such that $\varphi$ holds true. |
 | Next Reachability (until) | `X ( phi U psi )` | The reachability (until) winning condition must hold from the next state. |
 | Conjunction of Next | `phi_0 && X phi_1 && ... && X^n phi_n` | The controller can reach a state in which $\varphi_n$ holds true. In doing so, it must traverse states such that $\varphi_i$ holds true in the $i$-th state. |
-| Nested Until | `phi_0 U ( phi_1 U ( ... U phi_n ))` | Every $\varphi_i$ must hold until the next one starts to hold. Since the Until operator is used, each $\varphi_i$ may be true immediately. |
+| Nested Until | `phi_0 U ( phi_1 U ( ... U phi_n ))` | Every $\varphi_i$ must hold until the next one starts to hold. Since the Until operator is used, each $\varphi_i$ may be true immediately. Still experimental; hence, not much detailed in this guide. |
 
 The Next operator can be used, for instance, to skip undesired initial configurations of the game.
 
