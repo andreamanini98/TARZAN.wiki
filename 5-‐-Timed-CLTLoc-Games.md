@@ -8,7 +8,11 @@ A TCG is played by two players, the controller and the environment, over a Timed
 Recall that TARZAN currently relies on a refined region abstraction to represent the state space; thus, this partition is also reflected on regions.
 
 The following is an example of a Timed Arena:
-<img alt="timedarena" src="https://github.com/user-attachments/assets/d91619c1-df4c-474f-b181-d07ff68180e7" />
+
+<p align="center">
+<img alt="timedarena" src="https://github.com/user-attachments/files/36158469/Example1.pdf" width="100%"/>
+</p>
+
 Locations represented as circles belong to the controller; locations represented as squares belong to the environment.
 
 
