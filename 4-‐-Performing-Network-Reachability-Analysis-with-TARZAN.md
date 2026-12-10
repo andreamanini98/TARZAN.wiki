@@ -307,16 +307,16 @@ constexpr int networkSize = 6;
 
 Next, we parse the entire network:
 ```cpp
-const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/";
+const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/"; // put your correct path here
 const std::vector<TARZAN::timed_automaton::ast::timedAutomaton> automata = TARZAN::parseTimedAutomataFromFolder(path);
 ```
 
-We crete a Network Region Transition System (RTS) object that will be used to perform forward reachability:
+We crete a Network Region Transition System (NRTS) object that will be used to perform forward reachability:
 ```cpp
 TARZAN::networkOfTA::RTSNetwork net(automata);
 ```
 
-Since the model has four trains that are exactly equivalent, we can use symmetry reduction to optimize state space exploration.
+Since the model has four trains that are exactly equivalent, we can use **symmetry reduction** to optimize state space exploration.
 We can enable it as follows:
 ```cpp
 net.enableSymmetryReduction();
@@ -332,6 +332,7 @@ goal[0] = locationsToInt[0].at("controller3");
 Since we are now working with a network of TA, a vector of goal locations must be specified, one for each TA (if it must be ignored, you can put `std::nullopt`).
 Since we want to reach location controller3 in the controller, we set the corresponding location in the `goal` vector.
 In this case, the controller index is 0; indeed, single TA in the network are parsed in **alphabetical order**.
+Recall that in broadcast synchronization, the updates are executed in the order in which TA were parsed.
 In this example, their indices will be: `controller.txt`-0, `gate.txt`-1, `train01.txt`-2, `train02.txt`-3, `train03.txt`-4, `train04.txt`-5.
 
 Finally, we perform forward reachability:
@@ -352,7 +353,7 @@ int main()
     constexpr int networkSize = 6;
 
     // We parse the network from a given directory.
-    const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/";
+    const std::string path = "/Users/echo/Desktop/usingLibraryTest/trainAHV93/"; // put your correct path here
     const std::vector<TARZAN::timed_automaton::ast::timedAutomaton> automata = TARZAN::parseTimedAutomataFromFolder(path);
 
     // Building an RTSNetwork object used for reachability analysis.
