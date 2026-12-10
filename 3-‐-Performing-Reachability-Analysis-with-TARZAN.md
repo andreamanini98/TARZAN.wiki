@@ -9,11 +9,13 @@ In the following, we perform reachability analysis on the flower TA, adapted fro
 <img width="40%" alt="flower" src="https://github.com/user-attachments/assets/24423a11-574c-4914-8a54-62270ac70124"/>
 </p>
 
-The flower TA (see figure above) has two locations: q0 (initial) and Goal, and it includes n+1 clocks, denoted by x1, ..., xn, y. Over q0 there are n self loops, one for each clock xi. 
-In each self-loop, xi is compared to the constant i (the guard is xi = i) and reset along such transition. 
-To reach Goal, all clocks xi must simultaneously be exactly zero (with no fractional part), while y must satisfy y >= 1.
-Consequently, the integer value of y when transitioning to Goal is equal to the least common multiple of 1, 2, ..., n.
-In the following, we focus on a variant of flower with five clocks, denoted by x1, x2, x3, x4, y.
+The flower TA (see figure above) has two locations: $q_0$ (initial) and $\mathit{Goal}$, and it includes $n+1$ clocks, denoted by $x_1, \dots, x_n, y$. Over $q_0$ there are $n$ self loops, one for each clock $x_i$. 
+In each self-loop, $x_i$ is compared with the constant $i$ (the guard is $x_i = i$) and reset along such transition. 
+To reach $\mathit{Goal}$, all clocks $x_i$ must simultaneously be exactly zero (with no fractional part), while $y$ must satisfy $y \ge 1$.
+Consequently, the integer value of $y$ when transitioning to $\mathit{Goal}$ is equal to the least common multiple of $1, 2, \dots, n$.
+In the following, we focus on a variant of flower with five clocks, denoted by $x_1, x_2, x_3, x_4, y$.
+
+**Warning:** the following examples have been tested on macOS; they are expected to work also on Linux.
 
 
 ## Integrating TARZAN in a new C++ Project
@@ -21,7 +23,7 @@ In the following, we focus on a variant of flower with five clocks, denoted by x
 We assume the created C++ project is based on CMake.
 We start by creating the `CMakeLists.txt` file as follows:
 ```cmake
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 3.22)
 project(newTARZANProject)
 set(CMAKE_CXX_STANDARD 20)
 
@@ -34,10 +36,33 @@ if(ANACONDA_PATH)
     message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
 endif()
 
-# It is recommended to enable compiler optimizations for better performance.
-if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
-    message(STATUS "O3 Optimization enabled.")
+# If you already have a version of Abseil installed (e.g., through Homebrew or Anaconda), uncomment the following line.
+# This allows to use the Abseil installed together with TARZAN with FetchContent, since libTARZAN.a is built against that version.
+# set(absl_DIR "/usr/local/lib/cmake/absl")
+
+# Toggles to enable or disable optimizations.
+option(ENABLE_OPTIMIZATION "Enable O3 optimization level." ON)
+option(ENABLE_OPENMP "Enable OpenMP parallelization." ON)
+
+if (ENABLE_OPTIMIZATION)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+        message(STATUS "O3 Optimization enabled.")
+    endif ()
+endif ()
+
+# Recall that testing was performed on macOS. Linux paths for omp may differ or be unnecessary.
+if (ENABLE_OPENMP)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        # Homebrew libomp paths.
+        set(LIBOMP_INCLUDE_DIR /opt/homebrew/opt/libomp/include)
+        set(LIBOMP_LIB_DIR /opt/homebrew/opt/libomp/lib)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp")
+        # Add include path.
+        include_directories(${LIBOMP_INCLUDE_DIR})
+        target_link_directories(newTARZANProject PRIVATE ${LIBOMP_LIB_DIR})
+        message(STATUS "OpenMP enabled.")
+    endif ()
 endif ()
 
 find_package(TARZAN REQUIRED)
@@ -47,19 +72,32 @@ Notice that we have added a workaround in the above `CMakeLists.txt` file exclud
 This was done since the latest version of the Abseil libraries, installed via Homebrew, threw building errors due to conflicting Abseil versions.
 If you do not experience such conflicts, you can safely remove those lines.
 
+**Update:** even after the introduction of FetchContent for Abseil, the above workaround for Anaconda3 is still required. 
+
 Then, we create a `main.cpp` file, which we will use to perform a simple reachability analysis on the flower TA.
 Finally, we save the flower TA as `flower.txt` in the root directory of the project.
 For completeness, we now report the Liana description of the flower variant with five clocks:
 ```txt
 create automaton flower
 {
-    clocks { x1, x2, x3, x4, y; }
-    actions { a; }
-    locations {
+    clocks 
+    { 
+        x1, x2, x3, x4, y; 
+    }
+    
+    actions 
+    { 
+        a; 
+    }
+    
+    locations 
+    {
         q0   <ini: T>,
         Goal <ini: F>;
     }
-    transitions {
+    
+    transitions 
+    {
         (q0, a, [(x4, ==, 4)], [x4], q0),
         (q0, a, [(x3, ==, 3)], [x3], q0),
         (q0, a, [(x2, ==, 2)], [x2], q0),
@@ -89,11 +127,11 @@ First, we include the necessary headers:
 #include "TARZAN/regions/RTS.h"
 ```
 
-Then, we need to parse the `flower.txt` file to have a suitable C++ representation of such TA to work with.
+Then, we need to parse the `flower.txt` file to have a suitable C++ representation of such a TA to work with.
 We can parse it by specifying the path and the name of the file and then calling the suitable TARZAN parsing function as follows:
 ```cpp
 const std::string automatonFileName = "flower.txt";
-const std::string path = "/Users/echo/Desktop/usingLibraryTest/";
+const std::string path = "/Users/echo/Desktop/usingLibraryTest/"; // put your correct path here
 const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
 ```
 Remember to set the path according to your local machine.
@@ -104,8 +142,8 @@ const TARZAN::region::RTS regionTransitionSystem(automaton);
 ```
 
 At this point, we must specify the reachability query.
-For the flower TA, we start by declaring that we want to reach location Goal.
-To do so, we will use a map to retrieve the correct identifier for such location:
+For the flower TA, we start by declaring that we want to reach location $\mathit{Goal}$.
+To do so, we will use a map to retrieve the correct identifier for that location:
 ```cpp
 const auto &locToIntMap = regionTransitionSystem.getLocationsToInt();
 const int goal = locToIntMap.at("Goal");
@@ -139,7 +177,7 @@ int main()
 {
     // Parsing a TA from a textual Liana representation.
     const std::string automatonFileName = "flower.txt";
-    const std::string path = "/Users/echo/Desktop/usingLibraryTest/";
+    const std::string path = "/Users/echo/Desktop/usingLibraryTest/"; // put your correct path here
     const TARZAN::timed_automaton::ast::timedAutomaton automaton = TARZAN::parseTimedAutomaton(path + automatonFileName);
 
     // Building an RTS object used for reachability analysis.
@@ -168,9 +206,9 @@ Once executed, the results should be:
 ```txt
 Goal is reachable
 Number of regions: 95
-Total time       : 554 microseconds.
+Total time       : 115 microseconds.
 ```
-The number of regions should match, while timing may differ.
+The number of regions must match, while timing may differ.
 
 
 ## Backward Reachability Analysis
