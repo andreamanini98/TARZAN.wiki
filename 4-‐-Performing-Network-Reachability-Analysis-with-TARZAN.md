@@ -333,7 +333,7 @@ Since we are now working with a network of TA, a vector of goal locations must b
 Since we want to reach location controller3 in the controller, we set the corresponding location in the `goal` vector.
 In this case, the controller index is 0; indeed, single TA in the network are parsed in **alphabetical order**.
 Recall that in broadcast synchronization, the updates are executed in the order in which TA were parsed.
-In this example, their indices will be: `controller.txt`-0, `gate.txt`-1, `train01.txt`-2, `train02.txt`-3, `train03.txt`-4, `train04.txt`-5.
+In this example, their indices will be: `controller.txt`$-0$, `gate.txt`$-1$, `train01.txt`$-2$, `train02.txt`$-3$, `train03.txt`$-4$, `train04.txt`$-5$.
 
 Finally, we perform forward reachability:
 ```cpp
