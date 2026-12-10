@@ -1,12 +1,14 @@
-We now present a guided example that details how to perform reachability analysis with TARZAN on a network of TA. Before proceeding, ensure that TARZAN and all its required dependencies have already been installed on your local machine.
+We now present a guided example that details how to perform reachability analysis with TARZAN on a network of TA. Before proceeding, ensure that TARZAN and all its required dependencies have already been installed on your machine.
 
 ## Defining a Network of TA
 
 In the following example, we perform forward reachability on a train-gate-controller network.
+Notice that every synchronization is point-to-point.
+If you want to enable broadcast synchronization, you simply have to use `!!` and `??` instead of `!` and `?`, respectively.
 
 As in the previous example, the `CMakeLists.txt` file is defined as follows:
 ```cmake
-cmake_minimum_required(VERSION 3.31)
+cmake_minimum_required(VERSION 3.22)
 project(newTARZANProject)
 set(CMAKE_CXX_STANDARD 20)
 
@@ -19,10 +21,33 @@ if(ANACONDA_PATH)
     message(STATUS "Ignoring Anaconda path: ${ANACONDA_PATH}")
 endif()
 
-# It is recommended to enable compiler optimizations for better performance.
-if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
-    set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
-    message(STATUS "O3 Optimization enabled.")
+# If you already have a version of Abseil installed (e.g., through Homebrew or Anaconda), uncomment the following line.
+# This allows to use the Abseil installed together with TARZAN with FetchContent, since libTARZAN.a is built against that version.
+# set(absl_DIR "/usr/local/lib/cmake/absl")
+
+# Toggles to enable or disable optimizations.
+option(ENABLE_OPTIMIZATION "Enable O3 optimization level." ON)
+option(ENABLE_OPENMP "Enable OpenMP parallelization." ON)
+
+if (ENABLE_OPTIMIZATION)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -O3")
+        message(STATUS "O3 Optimization enabled.")
+    endif ()
+endif ()
+
+# Recall that testing was performed on macOS. Linux paths for omp may differ or be unnecessary.
+if (ENABLE_OPENMP)
+    if (CMAKE_CXX_COMPILER_ID MATCHES "Clang" OR CMAKE_CXX_COMPILER_ID MATCHES "AppleClang" OR CMAKE_CXX_COMPILER_ID MATCHES "GNU")
+        # Homebrew libomp paths.
+        set(LIBOMP_INCLUDE_DIR /opt/homebrew/opt/libomp/include)
+        set(LIBOMP_LIB_DIR /opt/homebrew/opt/libomp/lib)
+        set(CMAKE_CXX_FLAGS "${CMAKE_CXX_FLAGS} -Xpreprocessor -fopenmp")
+        # Add include path.
+        include_directories(${LIBOMP_INCLUDE_DIR})
+        target_link_directories(newTARZANProject PRIVATE ${LIBOMP_LIB_DIR})
+        message(STATUS "OpenMP enabled.")
+    endif ()
 endif ()
 
 find_package(TARZAN REQUIRED)
@@ -33,20 +58,31 @@ The network consists of a gate, a controller, and four trains:
 ```txt
 create automaton gate
 {
-    clocks { y; }
+    clocks 
+    { 
+        y; 
+    }
+    
+    actions 
+    { 
+        a, lower, raise; 
+    }
 
-    actions { a, lower, raise; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    integers { cnt; }
-
-    locations {
+    locations 
+    {
         gate0 <ini: T                   >,
         gate1 <ini: F, inv: [(y, <=, 1)]>,
         gate2 <ini: F                   >,
         gate3 <ini: F, inv: [(y, <=, 2)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (gate1, a, [(y, <=, 1)], [], gate2),
         (gate2, raise?, [], [y], gate3),
         (gate0, lower?, [], [y], gate1),
@@ -57,20 +93,31 @@ create automaton gate
 ```txt
 create automaton controller
 {
-    clocks { z; }
+    clocks 
+    { 
+        z; 
+    }
 
-    actions { approach, lower, raise, texit; }
+    actions 
+    { 
+        approach, lower, raise, texit; 
+    }
 
-    integers { cnt; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    locations {
+    locations 
+    {
         controller0 <ini: T                   >,
         controller1 <ini: F, inv: [(z, <=, 1)]>,
         controller2 <ini: F                   >,
         controller3 <ini: F, inv: [(z, <=, 1)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (controller0, approach!, [], [z], [cnt = 1], controller1),
         (controller1, approach!, [], [], [cnt = cnt + 1], controller1),
         (controller1, texit!, [], [], [cnt = cnt - 1], controller1),
@@ -86,20 +133,31 @@ create automaton controller
 ```txt
 create automaton train01 :: symm<1>
 {
-    clocks { x; }
+    clocks 
+    { 
+        x; 
+    }
 
-    actions { a, approach, texit; }
+    actions 
+    { 
+        a, approach, texit; 
+    }
 
-    integers { cnt; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    locations {
+    locations 
+    {
         train0 <ini: T                   >,
         train1 <ini: F, inv: [(x, <=, 5)]>,
         train2 <ini: F, inv: [(x, <=, 5)]>,
         train3 <ini: F, inv: [(x, <=, 5)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (train2, a, [], [], train3),
         (train3, texit?, [(x, <=, 5)], [], train0),
         (train1, a, [(x, >, 2)], [], train2),
@@ -110,20 +168,31 @@ create automaton train01 :: symm<1>
 ```txt
 create automaton train02 :: symm<1>
 {
-    clocks { x; }
+    clocks 
+    { 
+        x; 
+    }
 
-    actions { a, approach, texit; }
+    actions 
+    { 
+        a, approach, texit; 
+    }
 
-    integers { cnt; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    locations {
+    locations 
+    {
         train0 <ini: T                   >,
         train1 <ini: F, inv: [(x, <=, 5)]>,
         train2 <ini: F, inv: [(x, <=, 5)]>,
         train3 <ini: F, inv: [(x, <=, 5)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (train2, a, [], [], train3),
         (train3, texit?, [(x, <=, 5)], [], train0),
         (train1, a, [(x, >, 2)], [], train2),
@@ -134,20 +203,31 @@ create automaton train02 :: symm<1>
 ```txt
 create automaton train03 :: symm<1>
 {
-    clocks { x; }
+    clocks 
+    { 
+        x; 
+    }
 
-    actions { a, approach, texit; }
+    actions 
+    { 
+        a, approach, texit; 
+    }
 
-    integers { cnt; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    locations {
+    locations 
+    {
         train0 <ini: T                   >,
         train1 <ini: F, inv: [(x, <=, 5)]>,
         train2 <ini: F, inv: [(x, <=, 5)]>,
         train3 <ini: F, inv: [(x, <=, 5)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (train2, a, [], [], train3),
         (train3, texit?, [(x, <=, 5)], [], train0),
         (train1, a, [(x, >, 2)], [], train2),
@@ -158,20 +238,31 @@ create automaton train03 :: symm<1>
 ```txt
 create automaton train04 :: symm<1>
 {
-    clocks { x; }
+    clocks 
+    { 
+        x; 
+    }
 
-    actions { a, approach, texit; }
+    actions 
+    { 
+        a, approach, texit; 
+    }
 
-    integers { cnt; }
+    integers 
+    { 
+        cnt; 
+    }
 
-    locations {
+    locations 
+    {
         train0 <ini: T                   >,
         train1 <ini: F, inv: [(x, <=, 5)]>,
         train2 <ini: F, inv: [(x, <=, 5)]>,
         train3 <ini: F, inv: [(x, <=, 5)]>;
     }
 
-    transitions {
+    transitions 
+    {
         (train2, a, [], [], train3),
         (train3, texit?, [(x, <=, 5)], [], train0),
         (train1, a, [(x, >, 2)], [], train2),
